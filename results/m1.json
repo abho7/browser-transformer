@@ -1,0 +1,144 @@
+{
+  "milestone": "M1",
+  "criteriaSha256": "3cf9d605191df26c589ad55bcb40f177d5849f2163fb677ff87aea6cbcc5d1e6",
+  "node": "v26.13.1",
+  "pass": true,
+  "criteria": [
+    {
+      "id": "C4-parameter-count",
+      "pass": true,
+      "measured": {
+        "parameters": 1025355,
+        "m3bConfigParameters": 113483
+      }
+    },
+    {
+      "id": "C1-m3b-bitwise",
+      "pass": true,
+      "measured": {
+        "graphNodes": {
+          "ours": 274,
+          "theirs": 274,
+          "differing": 0
+        },
+        "perSeed": [
+          {
+            "seed": 1,
+            "loss": 4.441844991812573,
+            "differing": {
+              "params": 0,
+              "logits": 0,
+              "loss": 0,
+              "gradients": 0
+            },
+            "compared": {
+              "logits": 9600,
+              "gradients": 113483
+            }
+          },
+          {
+            "seed": 2,
+            "loss": 4.497996192199091,
+            "differing": {
+              "params": 0,
+              "logits": 0,
+              "loss": 0,
+              "gradients": 0
+            },
+            "compared": {
+              "logits": 9600,
+              "gradients": 113483
+            }
+          }
+        ],
+        "totalBits": 0
+      },
+      "sabotage": {
+        "graphNodes": {
+          "ours": 274,
+          "theirs": 274,
+          "differing": 5
+        },
+        "totalBits": 240664,
+        "caught": true
+      }
+    },
+    {
+      "id": "C2-tiny-finite-differences",
+      "pass": true,
+      "measured": {
+        "elements": 3051,
+        "maxError": 4.267062259089016e-10,
+        "worstAt": "head[45]: autodiff 0.011115016415792635, finite difference 0.011115015989086409",
+        "elementsOverThreshold": 0,
+        "elementsSkipped": 0
+      },
+      "sabotage": {
+        "elements": 3051,
+        "maxError": 0.02482599956904981,
+        "worstAt": "b0.w1[138]: autodiff 0.02494443124832812, finite difference 0.00011843167927831168",
+        "elementsOverThreshold": 1595,
+        "caught": true
+      }
+    },
+    {
+      "id": "C3-full-causality",
+      "pass": true,
+      "measured": [
+        {
+          "p": 1,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 40,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 77,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 127,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        }
+      ],
+      "sabotage": {
+        "positions": [
+          {
+            "p": 1,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 40,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 77,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 127,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          }
+        ],
+        "caught": true
+      }
+    }
+  ]
+}

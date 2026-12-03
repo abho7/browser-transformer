@@ -1,0 +1,9 @@
+{
+  "text": "vendor/tensor-compiler-webgpu/data/alice/alice.txt",
+  "sha256": "e3917589f48b4e9f4b731a6b7e127cf9ddd6e1b3819c78be02a2702ee73bfdb1",
+  "characters": 144604,
+  "vocabulary": 75,
+  "trainCharacters": 130143,
+  "validationCharacters": 14461,
+  "vocabularyMissingFromTrain": 0
+}

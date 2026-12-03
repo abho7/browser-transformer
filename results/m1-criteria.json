@@ -1,0 +1,45 @@
+{
+  "milestone": "M1",
+  "written": "2026-12-02, before any M1 check was run",
+  "note": "Fixed in advance. tools/m1.js reads its thresholds from this file and records this file's SHA-256 in results/m1.json; test/m1.test.js fails if the file has changed since. Every check also runs a sabotaged variant that must fail, so a pass cannot come from a check that is unable to fail.",
+  "configs": {
+    "m3b": { "T": 64, "d": 64, "H": 4, "dh": 16, "L": 2, "ff": 256, "eps": 1e-5, "mask": -10000 },
+    "full": { "T": 128, "d": 128, "H": 4, "dh": 32, "L": 5, "ff": 512, "eps": 1e-5, "mask": -10000 },
+    "tiny": { "T": 8, "d": 8, "H": 2, "dh": 4, "L": 2, "ff": 32, "eps": 1e-5, "mask": -10000 }
+  },
+  "data": {
+    "text": "vendor/tensor-compiler-webgpu/data/alice/alice.txt",
+    "sha256": "e3917589f48b4e9f4b731a6b7e127cf9ddd6e1b3819c78be02a2702ee73bfdb1",
+    "vocab": "every distinct character of the whole text, in code-point order (as milestone 3b)",
+    "split": "first floor(0.9 * characters) are training, the rest validation, contiguous (as milestone 3b)"
+  },
+  "criteria": [
+    {
+      "id": "C1-m3b-bitwise",
+      "what": "At the m3b config, this repo's model reproduces the vendored src/m3b/model.js exactly.",
+      "how": "V from the data; init seeds 1 and 2; B = 2 training windows at offsets 0 and 1000. Compare: the forward graph's toJSON() text, the initial parameters, the logits, the loss and the gradient of the loss with respect to every parameter, evaluated by the vendored float64 interpreter.",
+      "threshold": { "differing_graph_nodes": 0, "differing_float64_bit_patterns": 0 },
+      "sabotage": "the same comparison with this repo's model built at eps = 1e-3 must report a difference"
+    },
+    {
+      "id": "C2-tiny-finite-differences",
+      "what": "Autodiff's gradient of the loss matches finite differences for every parameter element at the tiny config.",
+      "how": "V from the data; init seed 1; B = 2 training windows at offsets 0 and 1000. Richardson-extrapolated central differences (4 D(h/2) - D(h)) / 3 with h = 1e-5 * max(1, |p|), the vendored gradcheck.js's method, on every element of every parameter. Error per element: |g - fd| / max(1, |g|, |fd|), the compiler's budget.",
+      "threshold": { "max_error": 1e-6, "elements_skipped": 0 },
+      "sabotage": "tanh's gradient rule replaced by gy * (1 - y) instead of gy * (1 - y^2) must give max_error above 1e-6"
+    },
+    {
+      "id": "C3-full-causality",
+      "what": "At the full config, changing a future token changes no earlier logit.",
+      "how": "V from the data; init seed 1; B = 1 training window at offset 0 (T = 128). For each position p in [1, 40, 77, 127], replace the input token at p with (token + 1) mod V and compare all logits with the unchanged run.",
+      "threshold": { "differing_bit_patterns_in_rows_before_p": 0, "row_p_must_change": true },
+      "sabotage": "a mask that lets row i see column i + 1 must change row p - 1 for every p"
+    },
+    {
+      "id": "C4-parameter-count",
+      "what": "The full config has about a million parameters.",
+      "how": "paramCount at the full config with V from the data.",
+      "threshold": { "min": 900000, "max": 1100000 }
+    }
+  ]
+}
