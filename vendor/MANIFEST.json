@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/abho7/tensor-compiler-webgpu",
+  "commit": "3355a357d56e353ff644c223bfa9d5e6c3a0bec0",
+  "files": {
+    "LICENSE": "8692df3f73ac39905dd9320349d7f6b3f5b6aa50800c86c3f790ba67ce706918",
+    "src/ir/graph.js": "cbe3e1fd510f8cd72668fda4f03843e5d1daefa96d87d32f0386a6e34b5b466f",
+    "src/ir/shapes.js": "d17ed4a92106ee43643789bb843308b24f54c3c095ac2b0cb830e31f18b4af00",
+    "src/autodiff.js": "bd3b4b7cb385b521d8b42f9dd616bfc769b1ccd02a1800ef761181d6a46594df",
+    "src/interp.js": "0d59ebe4c34c6d522bf51a7c32db19b1ea557632b8f59f0160a1ba4eef598c08",
+    "src/gpu/bounds.js": "92709c708de5c8d330bf1c8a59f91d7d3f05817ab335dbf46f0337419d5a4439",
+    "src/gpu/codegen.js": "3f3a18d9427d93d4f43738fc0592f30f227d6271e6f47aff590dc455e14e2dc0",
+    "src/gpu/emulate.js": "6f9833498f7af2736004b565293d0679f3864c904c536428abc7df9af5e0a0d0",
+    "src/gpu/lower.js": "0842dcc62e7949bbc2aa96b9c4c03b91735b6b0203aef1f69b103272305fddfb",
+    "src/gpu/runtime.js": "8ca2c5ab5b710e652aafe4ad3cad1d1f02ebe901077d51d1d7d2d7099cacb206",
+    "src/testing/rng.js": "6a95b8e738461fe0aed3a62d64ea149ac69f32bdfa25ab4273284da76ceaf842",
+    "src/testing/gradcheck.js": "7de9e77658f38e09b5fb0ac8947e879b394b6e1026c019f1e7cd209822b9e01e",
+    "src/testing/random-graph.js": "1086fb5c3f434095e5f48532c01987b354dc3a0132387124eb6694b1bf4705f7",
+    "src/m3b/model.js": "6cca3edc8c4f2d2e083db131aac202ed481d22e7b7102b36a3762e2c79f491b0",
+    "data/alice/alice.txt": "e3917589f48b4e9f4b731a6b7e127cf9ddd6e1b3819c78be02a2702ee73bfdb1",
+    "test/ir.test.js": "41b1291a672b1ed6cf1a6c479f14a4ae972a315cd9175fdfb933f0e911220ad8",
+    "test/interp.test.js": "26d5691513952eb52163668bb78ea72cdc8f90cdb734a2f6e4325e937a0c0656",
+    "test/autodiff.test.js": "8e8133b4a4bc640f646992a64def2db7de4ad155bc9c394b65df124f7bcd7711",
+    "test/gpu-bounds.test.js": "01c5a5d4e009973f6fc505205f94b1d2f5e41923eb898a3000887021c9749db6",
+    "test/gpu-codegen.test.js": "5c68e247fb6bfff829e6aa58b28813b1ff8dc23ed7e3c4c0caeec58dad501141",
+    "golden/wgsl.json": "6873fd7a4f56827c64f6a545bb7c887d058584ef30e947be3c3f39a66de78b1b",
+    "golden/wgsl-m3.json": "cdce6aee857aead6f54b2f5e82aecd8e077ed8fdff1ed5eb7e3515cafb425b41"
+  }
+}

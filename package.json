@@ -1,0 +1,13 @@
+{
+  "name": "browser-transformer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Goal: a ~1M-parameter character-level transformer trained in the browser on WebGPU, with tensor-compiler-webgpu.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test 'test/*.test.js' 'vendor/tensor-compiler-webgpu/test/*.test.js'",
+    "vendor:check": "node tools/vendor.js ../_ref/tensor-compiler-webgpu --check"
+  }
+}
