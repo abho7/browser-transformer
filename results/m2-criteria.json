@@ -1,0 +1,66 @@
+{
+  "milestone": "M2",
+  "status": "Locked 2026-12-02, approved before any M2 code ran",
+  "configs": "as results/m1-criteria.json: m3b (T 64, d 64, H 4, L 2, ff 256) and full (T 128, d 128, H 4, L 5, ff 512); V from the data (75)",
+  "graphs": {
+    "small": "the gradient graph of the loss with respect to every parameter (forward + backward, no optimizer) at the m3b config, B = 2, init seed 1, training windows at offsets 0 and 1000",
+    "full4": "the same at the full config, B = 4, init seed 1, training windows at offsets 0, 1000, 2000, 3000",
+    "full16": "the same at the full config, B = 16, init seed 1, training windows at offsets 0, 1000, ..., 15000"
+  },
+  "lowering": "vendored lower() with matmul 'tiled'; kernels unchanged",
+  "pinned": "graph inputs (parameters, x, y, cotangent), constants, the loss, the logits and every parameter gradient: given their own buffers, never pooled",
+  "criteria": [
+    {
+      "id": "C1-planner-verifier",
+      "runs_on": "CPU only",
+      "what": "The buffer plan never lets a value be overwritten while a later launch still needs it.",
+      "how": "An independent verifier, separate from the planner, replays each plan launch by launch and tracks which node occupies each buffer. Violations: (a) a launch reads a node that is no longer its buffer's occupant; (b) a launch's output buffer is one of its input buffers; (c) a pinned node shares a buffer with any other node; (d) a buffer is smaller than a node placed in it; (e) a pinned node is read after being overwritten.",
+      "graphs": ["small", "full4", "full16"],
+      "threshold": { "violations": 0 },
+      "sabotage": [
+        "planner that frees every value one launch before its last use: at least 1 violation on every graph",
+        "planner that lets a launch write into a buffer freed by one of its own inputs at that launch: at least 1 violation on every graph"
+      ]
+    },
+    {
+      "id": "C2-planner-emulated",
+      "runs_on": "CPU only (the vendored emulator, launch by launch)",
+      "what": "With the plan applied to shared arrays, results are bitwise those of one array per node.",
+      "how": "Run graph 'small' through emulateLaunch twice: one Float32Array per node, then one per planned buffer; when a buffer is released, fill it with NaN. Compare the loss, logits and every gradient as float32 bit patterns.",
+      "threshold": { "differing_float32_bit_patterns": 0 },
+      "sabotage": "the free-one-launch-early planner must give at least 1 differing bit pattern"
+    },
+    {
+      "id": "C3-planner-gpu-bitwise",
+      "runs_on": "GPU",
+      "what": "On the GPU, the planned run is bitwise the unplanned run.",
+      "how": "Graphs 'small', 'full4' and 'full16'. Control first: the unplanned run twice, which must agree bitwise (else the GPU is not deterministic and this criterion is reported as unjudgeable, not passed). Then the planned run, with released buffers filled with NaN by a fill kernel, against the unplanned run: loss, logits and every gradient as float32 bit patterns.",
+      "did_not_fit": "If an unplanned run raises a WebGPU out-of-memory error or loses the device, that graph is recorded as 'did not fit' with the error message, its planned run is still made and recorded, and C3's outcome is 'partial', not 'pass'. No graph is skipped silently.",
+      "threshold": { "control_differing": 0, "differing_float32_bit_patterns": 0, "graphs_compared": ["small", "full4", "full16"] },
+      "sabotage": "the free-one-launch-early planner on graph 'small' must give at least 1 differing bit pattern"
+    },
+    {
+      "id": "C4-node-local-full",
+      "runs_on": "GPU and the float64 interpreter",
+      "what": "Every kernel launch of the full-size step is within its float32 budget.",
+      "how": "Graph 'full4'. The float64 interpreter evaluates the whole graph. For each launch, its operands are the reference values rounded to float32; the vendored referenceWithBounds gives that one op's float64 result and per-element bound E from those operands; the GPU runs that launch alone on the same operands; judged with the vendored judge(): |gpu - ref| <= 2 E per element (the compiler's budget, unchanged).",
+      "threshold": { "launches_judged": "all", "elements_over_budget": 0, "elements_unjudgeable": 0 },
+      "note": "If any element is unjudgeable (infinite bound or reference outside float32 range), the criterion fails and is reported as such; the budget is not changed after the run.",
+      "sabotage": "the exp kernel's WGSL edited to return exp(x) * (1 + 2^-10): at least 1 element over budget"
+    },
+    {
+      "id": "C5-peak-memory",
+      "runs_on": "GPU (bytes requested), CPU (plan)",
+      "what": "The planner's memory saving, measured as bytes of GPU buffers requested.",
+      "how": "Every device.createBuffer call by the runner goes through a counter that adds the size on create and subtracts it on destroy, kept per category: node buffers, launch parameters, staging. Peak = largest running total of node buffers during a run. The plan's own prediction is the sum of its buffer capacities plus pinned buffers. Lower bound = largest total size of values live at once, computed from the same liveness. Unplanned bytes = the sum over every graph node of max(1, element count) * 4 bytes, rounded up to a multiple of 4, computed from the graph's node shapes (what the vendored runtime allocates, one buffer per node), so it exists for every graph even if the unplanned run does not fit; where an unplanned run is made, its measured node bytes must equal this figure. WebGPU does not report driver or resident memory, so this measures bytes requested, not bytes resident.",
+      "graphs": ["full4", "full16"],
+      "threshold": {
+        "measured_node_bytes_equals_plan_prediction": "true, on every graph measured",
+        "plan_bytes_at_most_x_lower_bound": 1.5,
+        "plan_bytes_at_most_x_unplanned_bytes_at_full16": 0.5
+      },
+      "reported": "both actual ratios, planned / lower bound and planned / unplanned, for full4 and full16",
+      "sabotage": "the harness creating one extra 1 MiB node buffer outside the plan must make measured differ from predicted"
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "criteriaSha256": "783abd0693020cf1216ebe46b0b105adb80d50b15056d623d13edbad0f07edc1",
+  "node": "v26.13.1",
+  "c1": {
+    "graphs": {
+      "small": {
+        "nodes": 636,
+        "launches": 566,
+        "pinned": 104,
+        "buffers": 201,
+        "plannedBytes": 7199980,
+        "unplannedBytes": 25760520,
+        "lowerBound": 6498532,
+        "real": {
+          "violations": 0,
+          "counts": {
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "d": 0,
+            "e": 0
+          },
+          "first": []
+        },
+        "sabotage": {
+          "free-early": {
+            "violations": 527,
+            "counts": {
+              "a": 527,
+              "b": 0,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 34,
+                "slot": 104
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 35,
+                "slot": 105
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 36,
+                "slot": 104
+              },
+              {
+                "kind": "a",
+                "launch": 4,
+                "node": 37,
+                "slot": 106
+              },
+              {
+                "kind": "a",
+                "launch": 8,
+                "node": 42,
+                "slot": 107
+              }
+            ]
+          },
+          "output-in-input": {
+            "violations": 617,
+            "counts": {
+              "a": 527,
+              "b": 90,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 34,
+                "slot": 104
+              },
+              {
+                "kind": "b",
+                "launch": 1,
+                "node": 35,
+                "slot": 104
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 35,
+                "slot": 104
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 36,
+                "slot": 105
+              },
+              {
+                "kind": "b",
+                "launch": 3,
+                "node": 37,
+                "slot": 104
+              }
+            ]
+          }
+        }
+      },
+      "full4": {
+        "nodes": 1413,
+        "launches": 1259,
+        "pinned": 227,
+        "buffers": 444,
+        "plannedBytes": 124009364,
+        "unplannedBytes": 473448368,
+        "lowerBound": 113689484,
+        "real": {
+          "violations": 0,
+          "counts": {
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "d": 0,
+            "e": 0
+          },
+          "first": []
+        },
+        "sabotage": {
+          "free-early": {
+            "violations": 1178,
+            "counts": {
+              "a": 1178,
+              "b": 0,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 73,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 74,
+                "slot": 228
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 75,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 4,
+                "node": 76,
+                "slot": 229
+              },
+              {
+                "kind": "a",
+                "launch": 8,
+                "node": 81,
+                "slot": 230
+              }
+            ]
+          },
+          "output-in-input": {
+            "violations": 1361,
+            "counts": {
+              "a": 1178,
+              "b": 183,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 73,
+                "slot": 227
+              },
+              {
+                "kind": "b",
+                "launch": 1,
+                "node": 74,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 74,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 75,
+                "slot": 228
+              },
+              {
+                "kind": "b",
+                "launch": 3,
+                "node": 76,
+                "slot": 227
+              }
+            ]
+          }
+        }
+      },
+      "full16": {
+        "nodes": 1413,
+        "launches": 1259,
+        "pinned": 227,
+        "buffers": 444,
+        "plannedBytes": 470444948,
+        "unplannedBytes": 1856174000,
+        "lowerBound": 429165452,
+        "real": {
+          "violations": 0,
+          "counts": {
+            "a": 0,
+            "b": 0,
+            "c": 0,
+            "d": 0,
+            "e": 0
+          },
+          "first": []
+        },
+        "sabotage": {
+          "free-early": {
+            "violations": 1178,
+            "counts": {
+              "a": 1178,
+              "b": 0,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 73,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 74,
+                "slot": 228
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 75,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 4,
+                "node": 76,
+                "slot": 229
+              },
+              {
+                "kind": "a",
+                "launch": 8,
+                "node": 81,
+                "slot": 230
+              }
+            ]
+          },
+          "output-in-input": {
+            "violations": 1361,
+            "counts": {
+              "a": 1178,
+              "b": 183,
+              "c": 0,
+              "d": 0,
+              "e": 0
+            },
+            "first": [
+              {
+                "kind": "a",
+                "launch": 1,
+                "node": 73,
+                "slot": 227
+              },
+              {
+                "kind": "b",
+                "launch": 1,
+                "node": 74,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 74,
+                "slot": 227
+              },
+              {
+                "kind": "a",
+                "launch": 3,
+                "node": 75,
+                "slot": 228
+              },
+              {
+                "kind": "b",
+                "launch": 3,
+                "node": 76,
+                "slot": 227
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "c2": {
+    "graph": "small",
+    "plannedVsUnplanned": {
+      "differing": 0,
+      "compared": 123084
+    },
+    "sabotage": {
+      "differing": 123084,
+      "compared": 123084
+    },
+    "loss": 4.441844940185547
+  }
+}

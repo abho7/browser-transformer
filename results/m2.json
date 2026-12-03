@@ -1,0 +1,120 @@
+{
+  "milestone": "M2",
+  "criteriaSha256": "783abd0693020cf1216ebe46b0b105adb80d50b15056d623d13edbad0f07edc1",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "outcome": "pass",
+  "criteria": [
+    {
+      "id": "C1-planner-verifier",
+      "outcome": "pass",
+      "violations": {
+        "small": 0,
+        "full4": 0,
+        "full16": 0
+      },
+      "sabotageViolations": {
+        "small": {
+          "free-early": 527,
+          "output-in-input": 617
+        },
+        "full4": {
+          "free-early": 1178,
+          "output-in-input": 1361
+        },
+        "full16": {
+          "free-early": 1178,
+          "output-in-input": 1361
+        }
+      },
+      "sabotageCaught": true
+    },
+    {
+      "id": "C2-planner-emulated",
+      "outcome": "pass",
+      "differing": 0,
+      "compared": 123084,
+      "sabotageDiffering": 123084,
+      "sabotageCaught": true
+    },
+    {
+      "id": "C3-planner-gpu-bitwise",
+      "outcome": "pass",
+      "graphs": {
+        "small": {
+          "controlDiffering": 0,
+          "plannedDiffering": 0,
+          "compared": 123084
+        },
+        "full4": {
+          "controlDiffering": 0,
+          "plannedDiffering": 0,
+          "compared": 1063756
+        },
+        "full16": {
+          "controlDiffering": 0,
+          "plannedDiffering": 0,
+          "compared": 1178956
+        }
+      },
+      "sabotageDiffering": 123084,
+      "sabotageCaught": true
+    },
+    {
+      "id": "C4-node-local-full",
+      "outcome": "pass",
+      "launches": 1259,
+      "judged": 1259,
+      "elements": 117177941,
+      "overBudget": 0,
+      "unjudgeable": 0,
+      "worstRatio": 0.4999999701976794,
+      "first": null,
+      "sabotage": {
+        "expLaunches": 6,
+        "elements": 1349120,
+        "overBudget": 698880,
+        "worst": 1365.37141818366
+      },
+      "sabotageCaught": true
+    },
+    {
+      "id": "C5-peak-memory",
+      "outcome": "pass",
+      "graphs": {
+        "full4": {
+          "plannedBytes": 124009364,
+          "measuredPlannedNodePeak": 124009364,
+          "lowerBound": 113689484,
+          "unplannedBytes": 473448368,
+          "measuredUnplannedNodePeak": 473448368,
+          "plannedOverLowerBound": 1.0907725115543667,
+          "plannedOverUnplanned": 0.2619279574747631,
+          "predictedMatches": true,
+          "unplannedMatches": true
+        },
+        "full16": {
+          "plannedBytes": 470444948,
+          "measuredPlannedNodePeak": 470444948,
+          "lowerBound": 429165452,
+          "unplannedBytes": 1856174000,
+          "measuredUnplannedNodePeak": 1856174000,
+          "plannedOverLowerBound": 1.0961855056310543,
+          "plannedOverUnplanned": 0.25344873271579066,
+          "predictedMatches": true,
+          "unplannedMatches": true
+        }
+      },
+      "sabotage": {
+        "status": "ok",
+        "measuredNodePeak": 125057940,
+        "plannedBytes": 124009364
+      },
+      "sabotageCaught": true
+    }
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "adapter": {
+    "available": true,
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false,
+    "features": [
+      "atomic-vec2u-min-max",
+      "bgra8unorm-storage",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "primitive-index",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroup-size-control",
+      "subgroups",
+      "texture-component-swizzle",
+      "texture-compression-astc",
+      "texture-compression-astc-sliced-3d",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-compression-etc2",
+      "texture-compression-unaligned",
+      "texture-formats-tier1",
+      "texture-formats-tier2",
+      "timestamp-query"
+    ],
+    "limits": {
+      "maxBufferSize": 4294967292,
+      "maxStorageBufferBindingSize": 4294967292,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxStorageBuffersPerShaderStage": 10
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "started": "2026-12-03T04:52:07.796Z",
+  "c3": {
+    "graphs": {
+      "small": {
+        "unplannedA": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 25760520,
+            "params": 11700,
+            "staging": 492336
+          }
+        },
+        "unplannedB": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 25760520,
+            "params": 11700,
+            "staging": 492336
+          }
+        },
+        "planned": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 7199980,
+            "params": 15956,
+            "staging": 492336
+          }
+        },
+        "deviceLost": null,
+        "control": {
+          "differing": 0,
+          "compared": 123084
+        },
+        "plannedVsUnplanned": {
+          "differing": 0,
+          "compared": 123084
+        },
+        "loss": 4.441845417022705
+      },
+      "full4": {
+        "unplannedA": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 473448368,
+            "params": 26244,
+            "staging": 4255024
+          }
+        },
+        "unplannedB": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 473448368,
+            "params": 26244,
+            "staging": 4255024
+          }
+        },
+        "planned": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 124009364,
+            "params": 35732,
+            "staging": 4255024
+          }
+        },
+        "deviceLost": null,
+        "control": {
+          "differing": 0,
+          "compared": 1063756
+        },
+        "plannedVsUnplanned": {
+          "differing": 0,
+          "compared": 1063756
+        },
+        "loss": 4.466230869293213
+      },
+      "full16": {
+        "unplannedA": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 1856174000,
+            "params": 26244,
+            "staging": 4715824
+          }
+        },
+        "unplannedB": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 1856174000,
+            "params": 26244,
+            "staging": 4715824
+          }
+        },
+        "planned": {
+          "status": "ok",
+          "peakBytes": {
+            "node": 470444948,
+            "params": 35732,
+            "staging": 4715824
+          }
+        },
+        "deviceLost": null,
+        "control": {
+          "differing": 0,
+          "compared": 1178956
+        },
+        "plannedVsUnplanned": {
+          "differing": 0,
+          "compared": 1178956
+        },
+        "loss": 4.493550777435303
+      }
+    },
+    "sabotage": {
+      "status": "ok",
+      "peakBytes": {
+        "node": 7199980,
+        "params": 15956,
+        "staging": 492336
+      },
+      "differing": 123084,
+      "compared": 123084
+    }
+  },
+  "c5": {
+    "full4": {
+      "unplannedBytes": 473448368,
+      "plannedBytes": 124009364,
+      "lowerBound": 113689484,
+      "measuredUnplannedNodePeak": 473448368,
+      "measuredPlannedNodePeak": 124009364
+    },
+    "sabotage": {
+      "status": "ok",
+      "measuredNodePeak": 125057940,
+      "plannedBytes": 124009364
+    },
+    "full16": {
+      "unplannedBytes": 1856174000,
+      "plannedBytes": 470444948,
+      "lowerBound": 429165452,
+      "measuredUnplannedNodePeak": 1856174000,
+      "measuredPlannedNodePeak": 470444948
+    }
+  },
+  "done": true,
+  "c4": {
+    "launches": 1259,
+    "judged": 1259,
+    "elements": 117177941,
+    "overBudget": 0,
+    "unjudgeable": 0,
+    "worst": 0.4999999701976794,
+    "first": null,
+    "byKind": {
+      "matmul-tiled": {
+        "launches": 126,
+        "elements": 11040512,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.10001135342480931
+      },
+      "gather": {
+        "launches": 362,
+        "elements": 32189185,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0
+      },
+      "add": {
+        "launches": 143,
+        "elements": 17449472,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.4999999701976794
+      },
+      "sum": {
+        "launches": 103,
+        "elements": 78412,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.24947357977765977
+      },
+      "div": {
+        "launches": 129,
+        "elements": 6134787,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.2225501609404227
+      },
+      "sub": {
+        "launches": 23,
+        "elements": 3419136,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.4999966323602523
+      },
+      "mul": {
+        "launches": 279,
+        "elements": 40027650,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.49989441427479214
+      },
+      "sqrt": {
+        "launches": 11,
+        "elements": 5632,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.08602760120788315
+      },
+      "max": {
+        "launches": 6,
+        "elements": 10752,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0
+      },
+      "copy": {
+        "launches": 6,
+        "elements": 10752,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0
+      },
+      "exp": {
+        "launches": 6,
+        "elements": 1349120,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.1266315671789524
+      },
+      "tanh": {
+        "launches": 5,
+        "elements": 1310720,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.00659808928049621
+      },
+      "log": {
+        "launches": 1,
+        "elements": 512,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0.20417592876119248
+      },
+      "neg": {
+        "launches": 59,
+        "elements": 4151299,
+        "overBudget": 0,
+        "unjudgeable": 0,
+        "worst": 0
+      }
+    },
+    "sabotage": {
+      "expLaunches": 6,
+      "elements": 1349120,
+      "overBudget": 698880,
+      "worst": 1365.37141818366
+    },
+    "seconds": 25.3105
+  },
+  "deviceLost": null,
+  "finished": "2026-12-03T04:52:34.076Z"
+}
