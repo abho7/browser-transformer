@@ -8,7 +8,7 @@ import { EventEmitter } from 'node:events';
 import { join, normalize, extname } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8', '.css': 'text/css' };
 const MAX_UPLOAD = 64 << 20;
 
 /**

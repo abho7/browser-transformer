@@ -1,0 +1,139 @@
+{
+  "criteriaSha256": "4894016f4a308c8c083d0784a5b19bacc415b555290c20f82fe31db3bc88ad9a",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "outcomes": {
+    "E1": {
+      "outcome": "pass",
+      "steps": 4000,
+      "differingSteps": 0,
+      "sabotage": {
+        "lr10xFirstDifferingStep": 1,
+        "batch2500FirstDifferingStep": 2500
+      },
+      "sabotageCaught": {
+        "lr10x": true,
+        "batch-2500": true
+      }
+    },
+    "E2": {
+      "outcome": "pass",
+      "steps": 600,
+      "maxLogitRowRelative": 0.000004038330566777486,
+      "smallestTopTwoMargin": 0.001900767118891089,
+      "disagreements": [],
+      "sabotageCaught": {
+        "row-n": true,
+        "late-window": true
+      },
+      "sabotageMeasured": {
+        "row-n": {
+          "maxRelative": 1.853776627935056
+        },
+        "late-window": {
+          "maxRelative": 0.32591412357844807
+        }
+      }
+    },
+    "E3": {
+      "outcome": "pass",
+      "steps": 200,
+      "mismatches": [],
+      "smallestBoundaryDistance": 0.0003194939816865694,
+      "maxLogitRowRelative": 0.0000035643370333692567,
+      "sabotageCaught": {
+        "no-softmax": true,
+        "temp-mul": true
+      },
+      "sabotageMismatchesOutsideBand": {
+        "no-softmax": 41,
+        "temp-mul": 60
+      }
+    },
+    "E4": {
+      "outcome": "pass",
+      "contextLengths": [
+        6,
+        40,
+        100,
+        127
+      ],
+      "fillers": [
+        " ",
+        "\n",
+        "”",
+        "e"
+      ],
+      "differingValues": 0,
+      "sabotageDifferingValues": {
+        "all-visible": 900,
+        "last-block-plus-one": 900
+      }
+    },
+    "E5": {
+      "outcome": "pass",
+      "missingOrDifferingPoints": 0,
+      "sabotageMissingOrDiffering": {
+        "moving-average": 3999,
+        "drop-10th": 3991
+      }
+    },
+    "E6": {
+      "outcome": "pass",
+      "committedLoads": true,
+      "alteredLoads": false,
+      "sabotageSkipShaAlteredLoads": true,
+      "note": "sabotageSkipShaAlteredLoads true means the check sees the altered copy load when the SHA-256 check is skipped, i.e. the sabotage is caught"
+    },
+    "E7": {
+      "outcome": "pass",
+      "requests": 32,
+      "externalRequests": [],
+      "sabotageExternalRequests": [
+        {
+          "url": "http://127.0.0.1:59561/web/app.css?sabotage",
+          "origin": "http://127.0.0.1:59561"
+        }
+      ]
+    }
+  },
+  "reported": {
+    "msPerTrainingStepMedian100to3999": 61.5,
+    "m3HarnessMsPerStep": 58.3999999910593,
+    "greedyCharactersPerSecond": 144.80861128520945,
+    "e2Margins": {
+      "maxLogitRowRelative": 0.000004038330566777486,
+      "smallestTopTwoMargin": 0.001900767118891089,
+      "disagreements": []
+    },
+    "e3Margins": {
+      "smallestBoundaryDistance": 0.0003194939816865694,
+      "mismatches": []
+    }
+  },
+  "samples": {
+    "greedy-short": {
+      "prompt": "short",
+      "decoding": "greedy",
+      "text": "was the same of the thought the three was a large\nthe time when she had never the same and said the other was the same\nthe words and the same to the sea, and the same to the sea, and the same\nto the s"
+    },
+    "greedy-exact128": {
+      "prompt": "exact128",
+      "decoding": "greedy",
+      "text": "e Mock Turtle ready to\nsee it was a little way off, and she was she had not one of the the\nbefore, and the same to the self her head of the self of the\nbaby and something to her head of the words and "
+    },
+    "greedy-long300": {
+      "prompt": "long300",
+      "decoding": "greedy",
+      "text": "d in a the wood her head of the words and the same to the sea,\n“I don’t take to see it was a little with the same to the sea, and the\nbook of the words and the same to the self the same to the sea, an"
+    },
+    "sample-short-t0.8-seed1": {
+      "prompt": "short",
+      "decoding": "temperature 0.8, uniform draws from the vendored Rng with seed 1",
+      "text": "said.\n\n“I’m a did round that it there cook remally your with you.”\n\n“They was live and dish to be could fort,” said the Mock Turtle.\n\n“I don’t bat,” said the Mock Turtle, “I’m see, you know the seezin"
+    }
+  }
+}

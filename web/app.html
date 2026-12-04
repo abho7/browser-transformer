@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Transformer</title>
+<link rel="stylesheet" href="./app.css">
+<main>
+  <h1>Character transformer, trained in this page</h1>
+  <p class="sub">About a million parameters, trained on WebGPU with tensor-compiler-webgpu. No ML library.</p>
+
+  <section>
+    <h2>Train</h2>
+    <div class="row">
+      <button id="train" class="primary">Train (4000 steps)</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="resume" disabled>Resume</button>
+      <span id="status">Not started.</span>
+    </div>
+    <canvas id="plot" width="940" height="360" aria-label="Training and validation loss by step"></canvas>
+  </section>
+
+  <section>
+    <h2>Generate</h2>
+    <div class="row">
+      <button id="load">Load the committed checkpoint</button>
+      <label>Model <select id="modelSource"><option value="checkpoint">committed checkpoint</option><option value="live">live training</option></select></label>
+    </div>
+    <textarea id="prompt" aria-label="Prompt">Alice </textarea>
+    <div class="row">
+      <label>Decoding <select id="decoding"><option value="greedy">greedy</option><option value="sample">temperature</option></select></label>
+      <label>Temperature <input id="temperature" type="number" value="0.8" min="0.1" max="2" step="0.1" style="width:5em"></label>
+      <label>Seed <input id="seed" type="number" value="1" style="width:5em"></label>
+      <label>Characters <input id="count" type="number" value="200" min="1" max="300" style="width:5em"></label>
+      <button id="generate" class="primary">Generate</button>
+      <span id="genStatus"></span>
+    </div>
+    <pre id="output"></pre>
+  </section>
+</main>
+<script type="module" src="./app.js"></script>
+</html>

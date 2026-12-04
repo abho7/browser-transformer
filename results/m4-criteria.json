@@ -1,0 +1,109 @@
+{
+  "milestone": "M4",
+  "status": "Locked 2026-12-04, approved before any M4 code ran",
+  "rules": [
+    "A check that fails is reported as a fail.",
+    "This file is never edited after it is locked.",
+    "Any change goes in a dated amendment file (results/m4-amendment-YYYY-MM-DD-N.json) that states the change and the reason, and is written, and hash-locked, before any re-run it affects; results record which amendments they ran under.",
+    "The app never evaluates the test slice; its live validation curve uses the validation slice only."
+  ],
+  "app": {
+    "page": "web/app.html and web/app.js, served by the existing local server (no new dependencies, no external requests)",
+    "train": "a Train button runs M3's selected settings live (full config, B = 16, peak 5e-4, 4000 steps, seed 1, the M3 schedule and clipping) with the same GpuTrainer; a plain canvas plot shows the training loss every step and the validation loss every 250 steps; Stop and Resume between steps",
+    "load": "a Load button loads the committed checkpoint (checkpoints/m3-peak-0.0005.f32), verifying its SHA-256 against results/m3-selection.json before use",
+    "generate": "a prompt box and Generate button: greedy or temperature sampling (seeded, vendored Rng), up to 300 characters, from the loaded or the live model",
+    "context": "the model has a fixed context of T = 128. A prompt of n <= 128 characters fills positions 0 to n - 1; positions n to 127 hold a fixed filler character, which causality makes irrelevant (checked by E4); the next character is read from row n - 1. Longer contexts use the last 128 characters (a sliding window, positions restarting at 0).",
+    "check_mode": "web/app.html?check=1 runs the scripted checks below in headless Chrome through the app's own code paths (the same functions the buttons call) and uploads raw measurements; tools/m4.js applies the thresholds"
+  },
+  "samples": {
+    "declared": "2026-12-04, before any M4 code was written or run",
+    "model": "the committed checkpoint checkpoints/m3-peak-0.0005.f32 (SHA-256 9be793d901ed924284ede6bca5cffe05fed8b2ab5a9bc94fcd54677f6e1d72ea)",
+    "prompts": {
+      "short": { "text": "Alice ", "characters": 6, "sha256": "11f75fc2e111eb7dfc13980ece682fadad54cc34b23800746a6dc105b1d6c7cd" },
+      "exact128": { "source": "characters [20000, 20128) of the text (training part)", "characters": 128, "sha256": "66472b90a553548d4169a578a2d9ab4d86d0f1b3ebf22341c070649c9d512b0f" },
+      "long300": { "source": "characters [131000, 131300) of the text (validation part, [130143, 137373); never the test slice)", "characters": 300, "sha256": "b097556784433f7c7edae9ed8ca000b132d74375195c30128be607290b744675" }
+    },
+    "runs": [
+      { "id": "greedy-short", "prompt": "short", "decoding": "greedy", "characters": 200 },
+      { "id": "greedy-exact128", "prompt": "exact128", "decoding": "greedy", "characters": 200 },
+      { "id": "greedy-long300", "prompt": "long300", "decoding": "greedy", "characters": 200 },
+      { "id": "sample-short-t0.8-seed1", "prompt": "short", "decoding": "temperature 0.8, uniform draws from the vendored Rng with seed 1", "characters": 200 }
+    ],
+    "rules": [
+      "These four runs are the ones E2 and E3 check, produced once by the check run, from the committed checkpoint, and recorded in results/m4-app.json.",
+      "The README shows the first output of each exactly as produced, labelled 'illustrative, not selected'. It is generated from the results file and checked by a test.",
+      "The README labels each sample's prompt source: 'training text, may be memorized' (short, exact128) or 'validation text, not trained on' (long300).",
+      "They are never regenerated, re-seeded or replaced to look better; no other sample is shown in the README."
+    ]
+  },
+  "criteria": [
+    {
+      "id": "E1-live-training-reproduces-m3",
+      "what": "Training in the app is M3's training: same losses, step for step.",
+      "how": "The app's Train path runs all 4000 steps with the plot and UI updates active. Its per-step float32 losses are compared with results/m3-train.json's run at peak 5e-4 (M2 and M3 showed this GPU repeats bitwise).",
+      "threshold": { "differing_steps": 0, "steps": 4000 },
+      "sabotage_gross": "the app's learning rate at 10x the schedule: differs from step 0",
+      "sabotage_subtle": "the batch index off by one at a single step (step 2500 reuses step 2499's batch): every step before 2500 equal, differs from 2500 on; must be caught"
+    },
+    {
+      "id": "E2-greedy-generation",
+      "what": "The app's greedy generation picks the characters the float64 interpreter picks.",
+      "how": "From the committed checkpoint, the three greedy runs declared under 'samples' (200 characters each from the 6-, 128- and 300-character prompts; the last exercises the sliding window). At every step, the app's GPU logits row is compared with the float64 interpreter's row for the same context, built by an independent indexing implementation in tools/m4.js (not the app's context code). A disagreement in the chosen character is allowed only where the float64 top-two logit margin is below 1e-3.",
+      "threshold": { "logit_row_relative": 1e-4, "disagreements_with_margin_at_least_1e-3": 0, "steps": 600 },
+      "sabotage_gross": "the next character read from row n instead of n - 1: caught",
+      "sabotage_subtle": "for contexts longer than 128, the window starts one character late (the last 127 characters plus one filler): affects only the 300-character prompt's steps; must be caught"
+    },
+    {
+      "id": "E3-sampling",
+      "what": "Temperature sampling draws from softmax(logits / temperature).",
+      "how": "The sampled run declared under 'samples' (temperature 0.8, seed 1, 200 characters from the short prompt). At each step, the app's uniform draw u is recorded; the float64 reference turns the same u into a character through the cumulative distribution of softmax(float64 logits / 0.8). A mismatch is allowed only where u lies within 1e-5 of a cumulative boundary (float32 probability error).",
+      "threshold": { "mismatches_outside_boundary_band": 0, "steps": 200 },
+      "sabotage_gross": "sampling from the logits without the softmax normalisation: caught",
+      "sabotage_subtle": "temperature applied as logits * 0.8 instead of logits / 0.8: must be caught"
+    },
+    {
+      "id": "E4-filler-causality",
+      "what": "The filler after a short prompt has no effect on the row the next character is read from.",
+      "how": "On the GPU, for the short and the 128-character prompts with n < 128: the row n - 1 logits with the filler character versus with each of three other fillers, bitwise.",
+      "threshold": { "differing_bit_patterns": 0 },
+      "sabotage_gross": "a mask letting every position see the whole window: caught",
+      "sabotage_subtle": "a mask letting position i see i + 1 in the last block only: must be caught"
+    },
+    {
+      "id": "E5-plot-data",
+      "what": "The plot shows every recorded loss, unaltered.",
+      "how": "The app's drawing functions take arrays and record the series they drew; the check compares the drawn training series with the trainer's per-step losses, and the drawn validation series with the validation evaluations, element for element.",
+      "threshold": { "missing_or_differing_points": 0 },
+      "sabotage_gross": "the training series drawn from a 100-step moving average without saying so: caught",
+      "sabotage_subtle": "every 10th point dropped from the drawn series: must be caught"
+    },
+    {
+      "id": "E6-checkpoint-integrity",
+      "what": "The app refuses a checkpoint that is not the committed one.",
+      "how": "Load with the committed file, then with a copy with one byte changed (in the check only, in memory).",
+      "threshold": { "committed_loads": true, "altered_refused": true },
+      "sabotage_subtle": "the SHA-256 check skipped: the altered copy loads, must be caught"
+    },
+    {
+      "id": "E7-no-external-requests",
+      "what": "The app loads nothing from outside its own origin: no ML library, no CDN, no fonts.",
+      "how": "Every resource the page requested (performance.getEntriesByType('resource') plus the navigation) has the page's own origin.",
+      "threshold": { "external_requests": 0 },
+      "sabotage_subtle": "a stylesheet link to an external font: must be caught"
+    }
+  ],
+  "reported_without_threshold": [
+    "E2's actual margins: the largest logit-row relative difference; the smallest float64 top-two margin over all 600 steps; for every step where the characters disagree (if any), its margin",
+    "E3's actual margins: the smallest distance between a draw u and a cumulative boundary over the 200 steps; for every mismatch (if any), its distance",
+    "milliseconds per training step in the app (median over steps 100 to 3999), against M3's harness",
+    "characters per second for greedy generation",
+    "a headless-Chrome screenshot of the app after training and after one generation, for a person to look at"
+  ],
+  "can_be_fooled": [
+    "E1 uses the same trainer code as M3, so it shows the app's wiring (batches, schedule, steps) is M3's; it adds nothing to M3's evidence that training is correct.",
+    "E2 and E3 compare against the float64 interpreter running the same model graph; a model-graph error shared by both would pass (M1 and M3 cover the graph).",
+    "E5 checks the data handed to the drawing code, not the pixels; a drawing bug that misplaces correct data would pass. The screenshot is for a person to judge.",
+    "E7 sees requests the page makes while the check runs; something loaded only on another code path would not be seen.",
+    "Nothing here measures whether the generated text is good; the screenshot and samples are illustrative only."
+  ]
+}
