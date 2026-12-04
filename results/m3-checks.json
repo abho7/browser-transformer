@@ -1,0 +1,172 @@
+{
+  "criteriaSha256": "c4299c5b561dcbe580c72c794a95120721e9cdad7aa5e2781eafd8422bbe574a",
+  "amendments": [
+    {
+      "file": "results/m3-amendment-2026-12-02-1.json",
+      "sha256": "aaa3d4a08b6aab2ba6b5645709c3b3b06b2b7ea9511e61278dbb55cf0148dc3c"
+    }
+  ],
+  "outcomes": {
+    "D1": {
+      "outcome": "pass (train and validation parts; the test-selection link is checked by tools/m3-test.js)",
+      "violations": [],
+      "sabotageViolations": {
+        "whole-text": 4,
+        "off-by-one": 2
+      }
+    },
+    "D2": {
+      "outcome": "pass (train and validation; test scored later)",
+      "rowSumError": 3.774758283725532e-15,
+      "disagreement": 0,
+      "sabotageCaught": {
+        "align": true,
+        "denominator": true
+      },
+      "validation": {
+        "unigram": 3.199568354446776,
+        "bigram": 2.410631233759953,
+        "chosenK": 0.1
+      }
+    },
+    "D3": {
+      "outcome": "pass for (b) and the schedule; (a) on the recorded runs is checked by select",
+      "points": {
+        "computed": {
+          "norm": 2.012263394304818,
+          "active": true,
+          "clippedNormError": 4.971578704271451e-13,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.49695283571213356,
+          "jsScale": 0.4969528357121281,
+          "scaleRelative": 1.0946899644646704e-14
+        },
+        "up10": {
+          "norm": 20.122633943048182,
+          "active": true,
+          "clippedNormError": 5.0959236830294685e-14,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.04969528357123554,
+          "jsScale": 0.049695283571235496,
+          "scaleRelative": 8.377729319878858e-16
+        },
+        "below": {
+          "norm": 0.5000000000000003,
+          "active": false,
+          "clippedNormError": null,
+          "unclippedDifferingElements": 0,
+          "graphScale": 1,
+          "jsScale": 1,
+          "scaleRelative": 0
+        }
+      },
+      "scheduleDifferingSteps": 0,
+      "sabotageCaught": {
+        "no-clip": true,
+        "clip-per-tensor": true,
+        "warmup-off-by-one": true
+      }
+    },
+    "D4": {
+      "outcome": "fail",
+      "underCriteria": "original (results/m3-criteria.json)",
+      "measured": {
+        "update": 0.0032458976578332017,
+        "adamState": 0.0000017572875573253502,
+        "loss": 0.0000016624819368255466,
+        "indUpdate": 0.003245951265941541,
+        "indAdamState": 2.0338172675803115e-7,
+        "indScale": 2.233413530544411e-7,
+        "d3bScale": 1.0946899644646704e-14
+      },
+      "sabotageCaught": {
+        "lr-double (every step)": true,
+        "ln-bias-lr (subtle)": true,
+        "bias-off-by-one, independent (every step)": false,
+        "clip-skip-headb, independent at the clipping-active point": true
+      },
+      "detectedWherePredictedMissedOrUnrequired": {
+        "exp-kernel (predicted missed)": true,
+        "bias-off-by-one, interpreter comparison (predicted missed)": false,
+        "clip-skip-headb at matched steps, independent": true
+      }
+    },
+    "D4-amendment-1": {
+      "outcome": "pass",
+      "underCriteria": "results/m3-amendment-2026-12-02-1.json (sha256 aaa3d4a08b6aab2ba6b5645709c3b3b06b2b7ea9511e61278dbb55cf0148dc3c)",
+      "measured": {
+        "update": 0.0032458976578332017,
+        "adamState": 0.0000017572875573253502,
+        "loss": 0.0000016624819368255466,
+        "indAdamState": 2.0338172675803115e-7,
+        "indScale": 2.233413530544411e-7,
+        "d3bScale": 1.0946899644646704e-14,
+        "a1WorstRatio": 0.9999499969590094,
+        "a1ElementsOver": 0,
+        "a1Elements": 20507100,
+        "a2WorstRatio": 0.16735253790005952
+      },
+      "tensorsOverA1Bound": [],
+      "sabotageCaught": {
+        "lr-double, interpreter (every step)": true,
+        "ln-bias-lr, interpreter (predicted caught)": true,
+        "bias-off-by-one, A1 per element (predicted caught, every step)": true,
+        "clip-skip-headb, scale at the clipping-active D3(b) point": true
+      },
+      "predictionsRecorded": {
+        "exp-kernel, A1 and plain-JS Adam state (predicted missed)": "missed",
+        "exp-kernel, interpreter comparison (expected to detect, as in the failed run)": "detected",
+        "bias-off-by-one, interpreter comparison": "detected",
+        "clip-skip-headb, scale at matched steps": "detected"
+      }
+    },
+    "D5": {
+      "outcome": "pass",
+      "maxAbsLossDifference": 0.000007482080540022196,
+      "sabotageMaxDifference": {
+        "lr-double": 0.33980731969303335,
+        "mask-last-block": 0.05276077558782122,
+        "ln-bias-lr": 0.000007530270357047897
+      },
+      "sabotageCaught": {
+        "lr-double": true,
+        "mask-last-block": true
+      },
+      "lnBiasLrDetected": false
+    },
+    "D6": {
+      "outcome": "pass",
+      "difference": {
+        "train": 1.6312448680722014e-7,
+        "validation": 2.0382664978058074e-7
+      },
+      "gpuValidation": {
+        "loss": 2.206974175797638,
+        "targets": 7168
+      },
+      "f64Validation": {
+        "loss": 2.206973971970988,
+        "targets": 7168
+      },
+      "sabotage": {
+        "no-bias-correction": {
+          "train": 0.03445278067739288,
+          "validation": 0.034106288963240416
+        },
+        "mask-last-block": {
+          "train": 2.1648845316156895,
+          "validation": 4.4572298518743505
+        },
+        "eps-1e-6": {
+          "train": 0.0006328735813347919,
+          "validation": 0.0006723430431261335
+        }
+      },
+      "sabotageCaught": {
+        "no-bias-correction": true,
+        "mask-last-block": true
+      },
+      "eps1e6Detected": false
+    }
+  }
+}

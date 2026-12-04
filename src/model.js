@@ -82,13 +82,16 @@ function attention(g, a, p, B, cfg, mask) {
   return g.add(g.matmul(merged, p.wo), p.bo);
 }
 
-/** The logits' id, [B·T, V]; `ids` maps every parameter name and 'x' to node ids. */
-export function logitsOf(g, ids, V, B, cfg, { mask = causalMask(cfg) } = {}) {
+/**
+ * The logits' id, [B·T, V]; `ids` maps every parameter name and 'x' to node ids.
+ * `masks[l]`, if given, replaces block l's mask (sabotage checks only).
+ */
+export function logitsOf(g, ids, V, B, cfg, { mask = causalMask(cfg), masks } = {}) {
   const { T, d, L } = cfg;
   let h = g.reshape(g.add(g.reshape(g.matmul(ids.x, ids.tok), [B, T, d]), ids.pos), [B * T, d]);
   for (let l = 0; l < L; l++) {
     const p = Object.fromEntries(BLOCK_PARAMS.map((k) => [k, ids[`b${l}.${k}`]]));
-    h = g.add(h, attention(g, layerNorm(g, h, p['ln1.g'], p['ln1.b'], cfg), p, B, cfg, mask));
+    h = g.add(h, attention(g, layerNorm(g, h, p['ln1.g'], p['ln1.b'], cfg), p, B, cfg, masks?.[l] ?? mask));
     const m = layerNorm(g, h, p['ln2.g'], p['ln2.b'], cfg);
     h = g.add(h, g.add(g.matmul(gelu(g, g.add(g.matmul(m, p.w1), p.b1)), p.w2), p.b2));
   }

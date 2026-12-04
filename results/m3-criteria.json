@@ -1,0 +1,143 @@
+{
+  "milestone": "M3",
+  "status": "Locked 2026-12-02, approved before any M3 code ran",
+  "rules": [
+    "A check that fails is reported as a fail.",
+    "This file is never edited after it is locked.",
+    "Any change goes in a dated amendment file (results/m3-amendment-YYYY-MM-DD-N.json) that states the change and the reason, and is written, and hash-locked, before any re-run it affects; results record which amendments they ran under."
+  ],
+  "data": {
+    "text_sha256": "e3917589f48b4e9f4b731a6b7e127cf9ddd6e1b3819c78be02a2702ee73bfdb1",
+    "train": "ids[0, 130143): unchanged from M1",
+    "validation": "ids[130143, 137373): the first half of M1's validation part (floor(14461 / 2) = 7230 characters)",
+    "test": "ids[137373, 144604): the second half (7231 characters). Declared here, before any training.",
+    "validation_sha256": "882d8729c12c9b779a945c15efb99b9263701737886bf1e5502e46901cac88ef",
+    "test_sha256": "7bfd8267fe37fd6ca6451432985d8de877a06741b6db6e786163fb66af3f784e",
+    "slice_hash_method": "SHA-256 of the UTF-8 encoding of the slice's characters (code points [start, end) of the text)",
+    "rules": [
+      "Training batches come only from train. Hyperparameters and the checkpoint are chosen on validation only.",
+      "The selection (peak lr and step) is written to results/m3-selection.json and committed, with approval, before the test slice is evaluated.",
+      "The test slice is evaluated once, by tools/m3-test.js, which refuses to run without a committed selection and refuses to overwrite results/m3-test.json."
+    ]
+  },
+  "evaluation": "Mean negative log-likelihood per character, in nats, over windows of T + 1 = 129 characters at stride T = 128, starting at the slice's first character (window k covers characters 128k to 128k + 128; consecutive windows share one character, so every target is scored exactly once). Validation and test: 56 windows, 7168 targets each. Training-loss estimate for the gap: 56 windows at evenly spaced offsets in train.",
+  "baselines": {
+    "unigram": "character frequencies counted on train, add-1 smoothing over V = 75",
+    "bigram": "P(next | previous) counted on train with add-k smoothing; k from {0.01, 0.1, 0.5, 1} chosen on validation",
+    "scored_on": "the same 7168 target positions of each slice as the model (the previous character is the window's preceding input character)"
+  },
+  "training": {
+    "model": "full config (results/m1-criteria.json), V = 75",
+    "batch": "B = 16 windows of T + 1 = 129 characters; offsets uniform in [0, 130143 - 129], seeded (seed 1)",
+    "steps": 4000,
+    "optimizer": "Adam, beta1 0.9, beta2 0.99, eps 1e-8, no weight decay, built from IR ops; the learning rate is a scalar graph input set every step",
+    "schedule": "lr(t), t = 0 .. 3999: peak * (t + 1) / 200 for t < 200; then peak * (0.1 + 0.45 * (1 + cos(pi * (t - 200) / 3800)))",
+    "clipping": "global gradient norm n = sqrt(sum over all parameters of sum(g^2)); scale = 1 - relu(1 - 1.0 / (n + 1e-12)), i.e. min(1, 1/n), built from sum, sqrt, div and relu; every gradient multiplied by scale",
+    "tuning": "peak lr in {5e-4, 1e-3, 2e-3}, one run each; validation loss every 250 steps; selection = the (peak, step) with the lowest validation loss, ties to the earlier step; nothing else tuned",
+    "init_seed": 1
+  },
+  "criteria": [
+    {
+      "id": "D1-split-isolation",
+      "what": "No training or selection input comes from validation or test beyond its role; test is untouched until selection is committed.",
+      "how": "Checks: the sampler's maximum offset + 129 <= 130143 (the bound itself, not just the offsets drawn); every drawn training offset obeys it; every validation window lies in [130143, 137373); every test window lies in [137373, 144604); results/m3-test.json records the SHA-256 of the committed m3-selection.json it used.",
+      "threshold": { "violations": 0 },
+      "sabotage_gross": "sampler that draws from the whole text: violations >= 1",
+      "sabotage_subtle": "sampler bound off by one (maximum offset 130143 - 128, so one window can end one character into validation): violations >= 1, caught by the bound check even if no drawn offset hits it"
+    },
+    {
+      "id": "D2-baselines-correct",
+      "what": "The unigram and bigram baselines are proper distributions and their losses are computed correctly.",
+      "how": "Every unigram and bigram row sums to 1 within 1e-12; each baseline loss is recomputed by a second, independent implementation (a per-target loop over the raw counts) and must agree within 1e-12 relative.",
+      "threshold": { "row_sum_error": 1e-12, "loss_relative_disagreement": 1e-12 },
+      "sabotage_gross": "bigram aligned off by one (predicting a character from itself): losses disagree",
+      "sabotage_subtle": "add-k denominator uses (V - 1) * k instead of V * k: row sums differ from 1 by about k / (count + V k), caught"
+    },
+    {
+      "id": "D3-lr-and-clipping",
+      "what": "The learning rate fed at every step is the declared schedule, and clipping computes min(1, c / global norm).",
+      "how": "(a) the lr recorded at each GPU step equals Math.fround(lr(t)) bitwise, for all 4000 steps of every run. (b) on the float64 interpreter, at three points (the gradient as computed; scaled up 10x so clipping is active; scaled down so it is not): clipped global norm = 1.0 within 1e-12 relative when active, and the gradients bitwise unchanged when not.",
+      "threshold": { "lr_differing_steps": 0, "clip_norm_relative_error": 1e-12, "unclipped_differing_elements": 0 },
+      "sabotage_gross": "clipping removed: (b) fails",
+      "sabotage_subtle": [
+        "warmup off by one, peak * t / 200 instead of (t + 1) / 200: (a) fails at every warmup step",
+        "clipping per tensor instead of global: (b) fails, the global norm is not 1.0"
+      ]
+    },
+    {
+      "id": "D4-teacher-forced-full",
+      "what": "At full size, each GPU training step matches one float64 step taken from the same state.",
+      "how": "A dedicated GPU run of 20 steps (peak 1e-3, B = 16). After each GPU step k, the float64 interpreter takes one step from the GPU's own float32 parameters and Adam state at step k, with the same batch and lr. Compared per parameter tensor: update u = new - old; ||u_gpu - u_f64|| / ||u_f64||; Adam m and v: ||gpu - f64|| / ||f64||; loss: |gpu - f64| / f64.",
+      "independent_reference": "At each of the 20 matched steps, a hand-written plain-JavaScript float64 Adam and clipping (Float64Array loops only: no graph, no vendored code, no shared helpers with the step graph; in src/reference-adam.js) is applied to the GPU's own gradients as read back (float32 values taken exactly), from the GPU's parameters and Adam state before the step, with the same lr. It computes the global norm, the clipping scale, m, v and the new parameters. Compared against the GPU: clipping scale |gpu - js| / js; per parameter tensor ||u_gpu - u_js|| / ||u_js||; Adam m and v ||gpu - js|| / ||js||. The clipping scale is also compared at D3(b)'s three float64 points (the step graph evaluated by the interpreter against the plain-JS scale from the same gradients), one of which has clipping active by construction.",
+      "threshold": {
+        "update_relative": 1e-2, "adam_state_relative": 1e-3, "loss_relative": 1e-5, "steps": 20,
+        "independent_update_relative": 1e-4, "independent_adam_state_relative": 1e-5, "independent_clip_scale_relative": 1e-5
+      },
+      "note": "These tolerances are engineering choices, not derived bounds (the compiler's composed float32 bound is infinite for most of a step, milestone 3b R3). The independent tolerances are tighter because they cover only the optimizer's elementwise float32 rounding, not the gradient.",
+      "sabotage_independent": [
+        "Adam bias correction one step off in the shared step graph (1 - beta^t instead of 1 - beta^(t+1)), so the GPU and the float64 interpreter run the same wrong graph: the interpreter comparison is predicted to miss it; the plain-JS reference must catch it (update off by more than 1e-4 at every matched step)",
+        "the parameter 'headb' left out of the global norm in the shared step graph: the plain-JS clipping scale must differ, caught at D3(b)'s clipping-active point even if no matched step clips"
+      ],
+      "sabotage_gross": "GPU lr doubled: every update off by 100%, caught",
+      "sabotage_subtle": "GPU-only: one LayerNorm bias (b4.ln2.b, 128 of 1,025,355 parameters) updated with lr x 1.05: that tensor's update off by 5% > 1%, predicted caught",
+      "sabotage_subtle_predicted_missed": "exp kernel x (1 + 2^-16) on the GPU: predicted below these tolerances and recorded as missed; kernel-level errors are M2's node-local check's job"
+    },
+    {
+      "id": "D5-free-running-full",
+      "what": "At full size, GPU and float64 trained independently from the same start agree on the loss for the first 100 steps.",
+      "how": "Same init, batches and lr schedule (peak 1e-3) on both; float64 on the interpreter (about 8.5 s per step at B = 16, so about 15 minutes); compare the training loss at every step.",
+      "threshold": { "max_abs_loss_difference_nats": 0.01, "steps": 100 },
+      "sabotage_gross": "GPU lr doubled: predicted to exceed 0.01 within 100 steps",
+      "sabotage_subtle": "GPU-only causal mask in the last block letting position i see i + 1: the model can read the next character, training loss falls faster, predicted caught",
+      "sabotage_subtle_predicted_missed": "b4.ln2.b lr x 1.05 (as D4): predicted missed; this check cannot see small local errors, which is why D4 exists"
+    },
+    {
+      "id": "D6-free-running-m3b",
+      "what": "At milestone 3b's size, GPU and float64 trained independently for 1000 steps end at equivalent losses.",
+      "how": "m3b config, B = 16, peak 1e-3 with the same schedule shape scaled to 1000 steps (warmup 50); float64 about 0.6 s per step. Compare the mean training loss over the last 50 steps and the validation loss at step 1000.",
+      "threshold": { "mean_last50_train_loss_difference_nats": 0.02, "validation_loss_difference_nats": 0.02 },
+      "sabotage_gross": "GPU Adam without bias correction: predicted caught early in training",
+      "sabotage_subtle": "GPU-only causal mask off by one in one block: predicted caught (validation loss diverges)",
+      "sabotage_subtle_predicted_missed": "Adam eps 1e-6 instead of 1e-8 on the GPU: predicted missed"
+    },
+    {
+      "id": "D7-eval-correct",
+      "what": "The GPU evaluation computes the declared loss over every target exactly once.",
+      "how": "For the selected checkpoint: validation loss on the GPU against the float64 interpreter on the same parameters (relative difference); the number of targets scored equals 7168.",
+      "threshold": { "loss_relative": 1e-4, "targets": 7168 },
+      "sabotage_gross": "targets shifted by one position: loss differs, caught",
+      "sabotage_subtle": "the first target of each window skipped: 7112 targets, caught by the count even though the loss moves only slightly"
+    },
+    {
+      "id": "D8-causality-trained",
+      "what": "Causality holds on the trained, selected model.",
+      "how": "As M1's C3, on the float64 interpreter with the selected checkpoint's parameters: positions 1, 40, 77, 127.",
+      "threshold": { "differing_bit_patterns_in_rows_before_p": 0, "row_p_must_change": true },
+      "sabotage_gross": "mask reach + 1 in every block: caught",
+      "sabotage_subtle": "mask reach + 1 in the last block only: caught"
+    },
+    {
+      "id": "D9-beat-baselines",
+      "what": "On the test slice the selected model has lower loss than both baselines, by more than the window-to-window noise.",
+      "how": "Test loss of the model, the unigram and the bigram on the same 7168 targets. Paired bootstrap over the 56 test windows (10,000 resamples, seed 1): the 95% interval of (baseline loss - model loss) must lie entirely above 0, for each baseline.",
+      "threshold": { "interval_lower_bound_above": 0 },
+      "sabotage_gross": "model and bigram losses swapped in the comparison: must report fail",
+      "sabotage_subtle": "the bigram's per-window losses lowered to 0.001 nats below the model's: must report fail"
+    }
+  ],
+  "reported_without_threshold": [
+    "train / validation / test loss of the selected checkpoint, and the gaps (overfitting is expected and will be stated as measured)",
+    "unigram and bigram losses on validation and test, and the chosen k",
+    "validation loss every 250 steps for each peak lr",
+    "milliseconds per training step on the GPU: median over steps 100 to 3999, from queue submission to onSubmittedWorkDone, including encoding and batch upload"
+  ],
+  "can_be_fooled": [
+    "D1: guards the code paths, not the operator; deleting results/m3-test.json and re-running would evade the refusal, which is why the selection is committed before the test run and the commit history is the record.",
+    "D4 (interpreter comparison) and D5: GPU and float64 run the same graph, so an error in the graph itself is invisible to them. D4's plain-JS reference covers the optimizer and clipping part of the graph independently; the forward and backward part rests on M1 (finite differences at a tiny size, bitwise agreement with milestone 3b's model) and D3 covers the schedule. Nothing here compares against an independent ML framework.",
+    "D4 (plain-JS reference): written by the same author as the step graph, so a shared misunderstanding of Adam (rather than a coding slip) would pass both.",
+    "D4: tolerances of 1% per tensor miss errors smaller than that (the exp x (1 + 2^-16) sabotage is expected to be missed).",
+    "D5 and D6: loss agreement over a short horizon misses small local errors that matter only later.",
+    "D7: checks the GPU against the interpreter on the same evaluation code; a wrong evaluation definition shared by both would pass.",
+    "D9: valid only if D1 and D7 hold; a single seed per learning rate means the selection itself is noisy."
+  ]
+}

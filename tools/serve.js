@@ -3,7 +3,7 @@
 // for the file names it was started with. Node built-ins only.
 
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { EventEmitter } from 'node:events';
 import { join, normalize, extname } from 'node:path';
 
@@ -11,8 +11,11 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
 const MAX_UPLOAD = 64 << 20;
 
-/** Start the server. Resolves to { port, events, close }; events emits ('upload', name, text) and ('log', text). */
-export function serve({ allowedUploads }) {
+/**
+ * Start the server. Resolves to { port, events, close }; events emits ('upload', name, text) and ('log', text).
+ * allowedCheckpoints: binary file names accepted at POST /checkpoints/<name>, written to checkpoints/.
+ */
+export function serve({ allowedUploads, allowedCheckpoints = [] }) {
   const events = new EventEmitter();
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://127.0.0.1');
@@ -21,6 +24,15 @@ export function serve({ allowedUploads }) {
         const chunks = [];
         let n = 0;
         for await (const c of req) { n += c.length; if (n > MAX_UPLOAD) throw new Error('upload too large'); chunks.push(c); }
+        const cp = /^\/checkpoints\/([\w.-]+)$/.exec(url.pathname);
+        if (cp) {
+          if (!allowedCheckpoints.includes(cp[1])) { res.writeHead(403).end('upload not allowed'); return; }
+          await mkdir(join(ROOT, 'checkpoints'), { recursive: true });
+          await writeFile(join(ROOT, 'checkpoints', cp[1]), Buffer.concat(chunks));
+          events.emit('checkpoint', cp[1]);
+          res.end('ok');
+          return;
+        }
         const body = Buffer.concat(chunks).toString('utf8');
         if (url.pathname === '/log') { events.emit('log', body); res.end('ok'); return; }
         const m = /^\/results\/([\w.-]+)$/.exec(url.pathname);

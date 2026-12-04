@@ -1,0 +1,1888 @@
+{
+  "steps": [
+    {
+      "k": 0,
+      "lr32": 0.000004999999873689376,
+      "gpuLoss": 4.50136661529541,
+      "f64Loss": 4.50137409874854,
+      "gnorm": 2.012263298034668,
+      "scale": 0.4969528913497925,
+      "jsScale": 0.49695284812294793,
+      "vsInterpreter": {
+        "update": 0.0019292857164875743,
+        "updateAt": "b3.ln1.g",
+        "adamState": 0.0000017572875573253502,
+        "adamStateAt": "v.b2.ln1.b",
+        "loss": 0.0000016624819368255466,
+        "scale": 1.0768253836899884e-7
+      },
+      "vsIndependent": {
+        "update": 0.001929292041524677,
+        "updateAt": "b3.ln1.g",
+        "adamState": 2.0338172675803115e-7,
+        "adamStateAt": "v.b1.bo",
+        "scale": 8.698379476351747e-8
+      }
+    },
+    {
+      "k": 1,
+      "lr32": 0.000009999999747378752,
+      "gpuLoss": 4.481892108917236,
+      "f64Loss": 4.481893385538132,
+      "gnorm": 2.013420343399048,
+      "scale": 0.4966672658920288,
+      "jsScale": 0.4966672933918434,
+      "vsInterpreter": {
+        "update": 0.0032458976578332017,
+        "updateAt": "b1.ln2.g",
+        "adamState": 0.0000011895114694100419,
+        "adamStateAt": "v.headb",
+        "loss": 2.8483963947605694e-7,
+        "scale": 6.1889587599183e-8
+      },
+      "vsIndependent": {
+        "update": 0.003245951265941541,
+        "updateAt": "b1.ln2.g",
+        "adamState": 1.0565992493724563e-7,
+        "adamStateAt": "v.b0.ln1.g",
+        "scale": 5.536868434471693e-8
+      }
+    },
+    {
+      "k": 2,
+      "lr32": 0.000014999999621068127,
+      "gpuLoss": 4.479885578155518,
+      "f64Loss": 4.479886076274862,
+      "gnorm": 2.0103886127471924,
+      "scale": 0.49741625785827637,
+      "jsScale": 0.4974162410859535,
+      "vsInterpreter": {
+        "update": 0.002209459948913933,
+        "updateAt": "b4.ln2.g",
+        "adamState": 8.964238348926331e-7,
+        "adamStateAt": "v.b1.ln1.g",
+        "loss": 1.1119018107013404e-7,
+        "scale": 2.4990968767321732e-8
+      },
+      "vsIndependent": {
+        "update": 0.002209435322343985,
+        "updateAt": "b4.ln2.g",
+        "adamState": 5.489036612169073e-8,
+        "adamStateAt": "v.b1.b2",
+        "scale": 3.371888868623061e-8
+      }
+    },
+    {
+      "k": 3,
+      "lr32": 0.000019999999494757503,
+      "gpuLoss": 4.4749579429626465,
+      "f64Loss": 4.474957896850555,
+      "gnorm": 2.0035340785980225,
+      "scale": 0.49911803007125854,
+      "jsScale": 0.4991180404620998,
+      "vsInterpreter": {
+        "update": 0.0016758892030270091,
+        "updateAt": "b1.ln2.g",
+        "adamState": 4.795839478292673e-7,
+        "adamStateAt": "v.b1.ln2.b",
+        "loss": 1.0304475033178883e-8,
+        "scale": 2.800890751418419e-8
+      },
+      "vsIndependent": {
+        "update": 0.0016758949476139205,
+        "updateAt": "b1.ln2.g",
+        "adamState": 6.78793964159544e-8,
+        "adamStateAt": "v.b4.ln2.g",
+        "scale": 2.0818404466748517e-8
+      }
+    },
+    {
+      "k": 4,
+      "lr32": 0.00002499999936844688,
+      "gpuLoss": 4.432013511657715,
+      "f64Loss": 4.432012162871808,
+      "gnorm": 1.9463518857955933,
+      "scale": 0.513781726360321,
+      "jsScale": 0.5137816891457896,
+      "vsInterpreter": {
+        "update": 0.0013454300624485733,
+        "updateAt": "b3.ln2.g",
+        "adamState": 4.5946009308198816e-7,
+        "adamStateAt": "v.b4.ln2.g",
+        "loss": 3.04328114950112e-7,
+        "scale": 4.233906790870904e-8
+      },
+      "vsIndependent": {
+        "update": 0.0013454017385222373,
+        "updateAt": "b3.ln2.g",
+        "adamState": 7.684449022526894e-8,
+        "adamStateAt": "v.b1.ln2.g",
+        "scale": 7.243257640869745e-8
+      }
+    },
+    {
+      "k": 5,
+      "lr32": 0.000029999999242136255,
+      "gpuLoss": 4.4268035888671875,
+      "f64Loss": 4.426803270740955,
+      "gnorm": 1.9698028564453125,
+      "scale": 0.5076650381088257,
+      "jsScale": 0.5076649986717502,
+      "vsInterpreter": {
+        "update": 0.0011315007993363665,
+        "updateAt": "b3.ln2.g",
+        "adamState": 3.8170467343551903e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 7.186364820294262e-8,
+        "scale": 8.916914883364185e-8
+      },
+      "vsIndependent": {
+        "update": 0.0011315037518049625,
+        "updateAt": "b3.ln2.g",
+        "adamState": 6.032690506616544e-8,
+        "adamStateAt": "v.b3.ln1.b",
+        "scale": 7.768326671589489e-8
+      }
+    },
+    {
+      "k": 6,
+      "lr32": 0.000035000000934815034,
+      "gpuLoss": 4.381909370422363,
+      "f64Loss": 4.381908755448243,
+      "gnorm": 2.0120534896850586,
+      "scale": 0.4970046877861023,
+      "jsScale": 0.4970046565318286,
+      "vsInterpreter": {
+        "update": 0.00100128379435717,
+        "updateAt": "b4.ln1.g",
+        "adamState": 3.760681466143899e-7,
+        "adamStateAt": "v.b0.ln2.g",
+        "loss": 1.4034389003461961e-7,
+        "scale": 7.758018667705515e-8
+      },
+      "vsIndependent": {
+        "update": 0.0010012813842463482,
+        "updateAt": "b4.ln1.g",
+        "adamState": 7.337174858409426e-8,
+        "adamStateAt": "v.headb",
+        "scale": 6.28852733236352e-8
+      }
+    },
+    {
+      "k": 7,
+      "lr32": 0.000039999998989515007,
+      "gpuLoss": 4.354944229125977,
+      "f64Loss": 4.35494379415183,
+      "gnorm": 1.982953667640686,
+      "scale": 0.504298210144043,
+      "jsScale": 0.5042981743961547,
+      "vsInterpreter": {
+        "update": 0.0008916629792841378,
+        "updateAt": "b1.ln2.g",
+        "adamState": 4.296901149771799e-7,
+        "adamStateAt": "v.b3.ln1.g",
+        "loss": 9.9880541986196e-8,
+        "scale": 5.392686156532257e-8
+      },
+      "vsIndependent": {
+        "update": 0.0008916631264871296,
+        "updateAt": "b1.ln2.g",
+        "adamState": 5.7392553972786486e-8,
+        "adamStateAt": "v.b1.b2",
+        "scale": 7.088641230751567e-8
+      }
+    },
+    {
+      "k": 8,
+      "lr32": 0.000045000000682193786,
+      "gpuLoss": 4.298940181732178,
+      "f64Loss": 4.298945843291518,
+      "gnorm": 2.0569255352020264,
+      "scale": 0.4861624836921692,
+      "jsScale": 0.48616251494291174,
+      "vsInterpreter": {
+        "update": 0.0007961471051216164,
+        "updateAt": "b3.ln2.g",
+        "adamState": 2.1540510796190044e-7,
+        "adamStateAt": "v.b4.ln2.g",
+        "loss": 0.0000013169645645310501,
+        "scale": 8.041193773159986e-8
+      },
+      "vsIndependent": {
+        "update": 0.0007961441287804409,
+        "updateAt": "b3.ln2.g",
+        "adamState": 6.141185229169275e-8,
+        "adamStateAt": "v.headb",
+        "scale": 6.428044447843159e-8
+      }
+    },
+    {
+      "k": 9,
+      "lr32": 0.00004999999873689376,
+      "gpuLoss": 4.289163589477539,
+      "f64Loss": 4.289163786378829,
+      "gnorm": 1.9706645011901855,
+      "scale": 0.5074430704116821,
+      "jsScale": 0.5074430244933651,
+      "vsInterpreter": {
+        "update": 0.0007076428916313885,
+        "updateAt": "b2.ln1.g",
+        "adamState": 1.827666097932189e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 4.590668478660938e-8,
+        "scale": 7.48213305611302e-8
+      },
+      "vsIndependent": {
+        "update": 0.0007076407911542705,
+        "updateAt": "b2.ln1.g",
+        "adamState": 6.217183437059893e-8,
+        "adamStateAt": "v.lnf.g",
+        "scale": 9.048960143543546e-8
+      }
+    },
+    {
+      "k": 10,
+      "lr32": 0.00005500000042957254,
+      "gpuLoss": 4.250692844390869,
+      "f64Loss": 4.2506911075719085,
+      "gnorm": 1.932735562324524,
+      "scale": 0.5174013376235962,
+      "jsScale": 0.5174013293868818,
+      "vsInterpreter": {
+        "update": 0.0006314625176154235,
+        "updateAt": "b1.ln2.g",
+        "adamState": 1.8693999688016437e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 4.085968414777583e-7,
+        "scale": 9.968547576846233e-9
+      },
+      "vsIndependent": {
+        "update": 0.000631460958115909,
+        "updateAt": "b1.ln2.g",
+        "adamState": 5.309905550905325e-8,
+        "adamStateAt": "m.b0.ln1.g",
+        "scale": 1.5919391686504237e-8
+      }
+    },
+    {
+      "k": 11,
+      "lr32": 0.00005999999848427251,
+      "gpuLoss": 4.201296806335449,
+      "f64Loss": 4.201295023278539,
+      "gnorm": 1.9700967073440552,
+      "scale": 0.5075892806053162,
+      "jsScale": 0.5075892909791367,
+      "vsInterpreter": {
+        "update": 0.0005948518681543033,
+        "updateAt": "b4.ln2.g",
+        "adamState": 2.496213789635694e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 4.2440649852989203e-7,
+        "scale": 3.317089241325013e-8
+      },
+      "vsIndependent": {
+        "update": 0.000594846754078791,
+        "updateAt": "b4.ln2.g",
+        "adamState": 7.133238211231427e-8,
+        "adamStateAt": "v.b4.ln2.g",
+        "scale": 2.0437429955078115e-8
+      }
+    },
+    {
+      "k": 12,
+      "lr32": 0.00006500000017695129,
+      "gpuLoss": 4.156210899353027,
+      "f64Loss": 4.156209464774504,
+      "gnorm": 1.8866459131240845,
+      "scale": 0.5300411581993103,
+      "jsScale": 0.5300412049796245,
+      "vsInterpreter": {
+        "update": 0.0005554343713727575,
+        "updateAt": "b4.ln2.g",
+        "adamState": 2.4708956037366246e-7,
+        "adamStateAt": "v.b0.ln2.g",
+        "loss": 3.4516511636091786e-7,
+        "scale": 7.166667599028141e-8
+      },
+      "vsIndependent": {
+        "update": 0.0005554315301417198,
+        "updateAt": "b4.ln2.g",
+        "adamState": 6.271067256230236e-8,
+        "adamStateAt": "m.b3.ln2.g",
+        "scale": 8.825788210131368e-8
+      }
+    },
+    {
+      "k": 13,
+      "lr32": 0.00007000000186963007,
+      "gpuLoss": 4.103670597076416,
+      "f64Loss": 4.103670359673537,
+      "gnorm": 1.842872142791748,
+      "scale": 0.5426312685012817,
+      "jsScale": 0.5426312453108647,
+      "vsInterpreter": {
+        "update": 0.0005173376990060856,
+        "updateAt": "b1.ln2.g",
+        "adamState": 2.2089354865020485e-7,
+        "adamStateAt": "v.b2.ln2.g",
+        "loss": 5.7851352053478146e-8,
+        "scale": 1.6622563125452345e-8
+      },
+      "vsIndependent": {
+        "update": 0.0005173327804598373,
+        "updateAt": "b1.ln2.g",
+        "adamState": 6.267394080950505e-8,
+        "adamStateAt": "v.headb",
+        "scale": 4.273697327888425e-8
+      }
+    },
+    {
+      "k": 14,
+      "lr32": 0.00007500000356230885,
+      "gpuLoss": 4.0099592208862305,
+      "f64Loss": 4.009961214089579,
+      "gnorm": 1.8527523279190063,
+      "scale": 0.5397375822067261,
+      "jsScale": 0.5397374616610311,
+      "vsInterpreter": {
+        "update": 0.00048541442169677807,
+        "updateAt": "b0.ln2.g",
+        "adamState": 1.7479308388148782e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 4.970629992993836e-7,
+        "scale": 2.1706703274693568e-7
+      },
+      "vsIndependent": {
+        "update": 0.0004854159587524823,
+        "updateAt": "b0.ln2.g",
+        "adamState": 8.292602285404353e-8,
+        "adamStateAt": "v.b2.ln2.g",
+        "scale": 2.233413530544411e-7
+      }
+    },
+    {
+      "k": 15,
+      "lr32": 0.00007999999797903001,
+      "gpuLoss": 3.9693148136138916,
+      "f64Loss": 3.9693128681237204,
+      "gnorm": 1.8196886777877808,
+      "scale": 0.5495445728302002,
+      "jsScale": 0.5495445791445515,
+      "vsInterpreter": {
+        "update": 0.00046266735069308275,
+        "updateAt": "b1.ln2.g",
+        "adamState": 1.725341431477499e-7,
+        "adamStateAt": "v.lnf.g",
+        "loss": 4.901327347632948e-7,
+        "scale": 1.7231963364913917e-8
+      },
+      "vsIndependent": {
+        "update": 0.00046266196514177066,
+        "updateAt": "b1.ln2.g",
+        "adamState": 4.7710989672533734e-8,
+        "adamStateAt": "m.b1.ln1.g",
+        "scale": 1.1490152944297762e-8
+      }
+    },
+    {
+      "k": 16,
+      "lr32": 0.00008499999967170879,
+      "gpuLoss": 3.9452672004699707,
+      "f64Loss": 3.9452669207411812,
+      "gnorm": 1.7135576009750366,
+      "scale": 0.5835812091827393,
+      "jsScale": 0.5835812768829773,
+      "vsInterpreter": {
+        "update": 0.00043019235097799485,
+        "updateAt": "b4.ln2.g",
+        "adamState": 1.832707139183639e-7,
+        "adamStateAt": "v.b1.ln2.g",
+        "loss": 7.090237367579365e-8,
+        "scale": 1.5227716019498612e-7
+      },
+      "vsIndependent": {
+        "update": 0.00043019185407081886,
+        "updateAt": "b4.ln2.g",
+        "adamState": 5.792345899050455e-8,
+        "adamStateAt": "m.b4.ln2.g",
+        "scale": 1.1600824214893389e-7
+      }
+    },
+    {
+      "k": 17,
+      "lr32": 0.00009000000136438757,
+      "gpuLoss": 3.9074866771698,
+      "f64Loss": 3.907487313645664,
+      "gnorm": 1.6205182075500488,
+      "scale": 0.6170865893363953,
+      "jsScale": 0.6170866337442967,
+      "vsInterpreter": {
+        "update": 0.000403822215062582,
+        "updateAt": "b4.ln1.g",
+        "adamState": 1.4726023148547254e-7,
+        "adamStateAt": "v.b3.ln2.g",
+        "loss": 1.628862266015486e-7,
+        "scale": 9.661398769455008e-8
+      },
+      "vsIndependent": {
+        "update": 0.0004038177701690045,
+        "updateAt": "b4.ln1.g",
+        "adamState": 5.645656088827795e-8,
+        "adamStateAt": "v.b2.ln2.g",
+        "scale": 7.196380384671259e-8
+      }
+    },
+    {
+      "k": 18,
+      "lr32": 0.00009500000305706635,
+      "gpuLoss": 3.8421008586883545,
+      "f64Loss": 3.8421025711463024,
+      "gnorm": 1.681604027748108,
+      "scale": 0.5946703553199768,
+      "jsScale": 0.5946702695239834,
+      "vsInterpreter": {
+        "update": 0.0003801102945093071,
+        "updateAt": "b1.ln2.g",
+        "adamState": 2.1267008511936402e-7,
+        "adamStateAt": "v.lnf.g",
+        "loss": 4.457085453025691e-7,
+        "scale": 1.526028844752835e-7
+      },
+      "vsIndependent": {
+        "update": 0.00038010025571167283,
+        "updateAt": "b1.ln2.g",
+        "adamState": 6.19088967357587e-8,
+        "adamStateAt": "v.headb",
+        "scale": 1.4427489958346575e-7
+      }
+    },
+    {
+      "k": 19,
+      "lr32": 0.00009999999747378752,
+      "gpuLoss": 3.7964978218078613,
+      "f64Loss": 3.7964976462508955,
+      "gnorm": 1.5222729444503784,
+      "scale": 0.6569124460220337,
+      "jsScale": 0.6569124294115427,
+      "vsInterpreter": {
+        "update": 0.0003743080668180173,
+        "updateAt": "b1.ln2.g",
+        "adamState": 1.9640311178345992e-7,
+        "adamStateAt": "v.b3.ln2.g",
+        "loss": 4.6241821334155005e-8,
+        "scale": 8.22228076647343e-9
+      },
+      "vsIndependent": {
+        "update": 0.00037430403667038694,
+        "updateAt": "b1.ln2.g",
+        "adamState": 5.613526466554327e-8,
+        "adamStateAt": "v.b0.ln2.g",
+        "scale": 2.5285700557608535e-8
+      }
+    }
+  ],
+  "sabotage": {
+    "gpuOnly": {
+      "lr-double": [
+        {
+          "k": 0,
+          "vsInterpreter": {
+            "update": 1.0029350739423584,
+            "updateAt": "b0.ln2.g",
+            "adamState": 0.0000017572875573253502,
+            "adamStateAt": "v.b2.ln1.b",
+            "loss": 0.0000016624819368255466,
+            "scale": 1.0768253836899884e-7
+          }
+        },
+        {
+          "k": 1,
+          "vsInterpreter": {
+            "update": 1.0005554243215633,
+            "updateAt": "b0.ln1.g",
+            "adamState": 0.0000011895114694100419,
+            "adamStateAt": "v.headb",
+            "loss": 2.8483963947605694e-7,
+            "scale": 6.1889587599183e-8
+          }
+        },
+        {
+          "k": 2,
+          "vsInterpreter": {
+            "update": 1.0001941480221346,
+            "updateAt": "b3.ln2.g",
+            "adamState": 8.964238348926331e-7,
+            "adamStateAt": "v.b1.ln1.g",
+            "loss": 1.1119018107013404e-7,
+            "scale": 2.4990968767321732e-8
+          }
+        },
+        {
+          "k": 3,
+          "vsInterpreter": {
+            "update": 1.0001313113162287,
+            "updateAt": "b0.ln2.g",
+            "adamState": 4.795839478292673e-7,
+            "adamStateAt": "v.b1.ln2.b",
+            "loss": 1.0304475033178883e-8,
+            "scale": 2.800890751418419e-8
+          }
+        },
+        {
+          "k": 4,
+          "vsInterpreter": {
+            "update": 1.0001704148130446,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.5946009308198816e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 3.04328114950112e-7,
+            "scale": 4.233906790870904e-8
+          }
+        },
+        {
+          "k": 5,
+          "vsInterpreter": {
+            "update": 1.0002456071188297,
+            "updateAt": "lnf.g",
+            "adamState": 3.8170467343551903e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.186364820294262e-8,
+            "scale": 8.916914883364185e-8
+          }
+        },
+        {
+          "k": 6,
+          "vsInterpreter": {
+            "update": 1.00010807288203,
+            "updateAt": "b0.ln1.g",
+            "adamState": 3.760681466143899e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 1.4034389003461961e-7,
+            "scale": 7.758018667705515e-8
+          }
+        },
+        {
+          "k": 7,
+          "vsInterpreter": {
+            "update": 1.0000644692070169,
+            "updateAt": "b2.ln2.g",
+            "adamState": 4.296901149771799e-7,
+            "adamStateAt": "v.b3.ln1.g",
+            "loss": 9.9880541986196e-8,
+            "scale": 5.392686156532257e-8
+          }
+        },
+        {
+          "k": 8,
+          "vsInterpreter": {
+            "update": 1.0000889638881967,
+            "updateAt": "lnf.g",
+            "adamState": 2.1540510796190044e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.0000013169645645310501,
+            "scale": 8.041193773159986e-8
+          }
+        },
+        {
+          "k": 9,
+          "vsInterpreter": {
+            "update": 1.0000662912905938,
+            "updateAt": "b1.ln1.g",
+            "adamState": 1.827666097932189e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.590668478660938e-8,
+            "scale": 7.48213305611302e-8
+          }
+        },
+        {
+          "k": 10,
+          "vsInterpreter": {
+            "update": 1.0000480688096574,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.8693999688016437e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.085968414777583e-7,
+            "scale": 9.968547576846233e-9
+          }
+        },
+        {
+          "k": 11,
+          "vsInterpreter": {
+            "update": 1.000084282699604,
+            "updateAt": "b2.ln1.g",
+            "adamState": 2.496213789635694e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.2440649852989203e-7,
+            "scale": 3.317089241325013e-8
+          }
+        },
+        {
+          "k": 12,
+          "vsInterpreter": {
+            "update": 1.000091681383289,
+            "updateAt": "b0.ln2.g",
+            "adamState": 2.4708956037366246e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 3.4516511636091786e-7,
+            "scale": 7.166667599028141e-8
+          }
+        },
+        {
+          "k": 13,
+          "vsInterpreter": {
+            "update": 1.0000579141146915,
+            "updateAt": "lnf.g",
+            "adamState": 2.2089354865020485e-7,
+            "adamStateAt": "v.b2.ln2.g",
+            "loss": 5.7851352053478146e-8,
+            "scale": 1.6622563125452345e-8
+          }
+        },
+        {
+          "k": 14,
+          "vsInterpreter": {
+            "update": 1.0000512259675833,
+            "updateAt": "b2.ln2.g",
+            "adamState": 1.7479308388148782e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.970629992993836e-7,
+            "scale": 2.1706703274693568e-7
+          }
+        },
+        {
+          "k": 15,
+          "vsInterpreter": {
+            "update": 1.0000771295814226,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.725341431477499e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.901327347632948e-7,
+            "scale": 1.7231963364913917e-8
+          }
+        },
+        {
+          "k": 16,
+          "vsInterpreter": {
+            "update": 1.0000548489917376,
+            "updateAt": "b3.ln1.g",
+            "adamState": 1.832707139183639e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.090237367579365e-8,
+            "scale": 1.5227716019498612e-7
+          }
+        },
+        {
+          "k": 17,
+          "vsInterpreter": {
+            "update": 1.000065462439699,
+            "updateAt": "b3.ln2.g",
+            "adamState": 1.4726023148547254e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 1.628862266015486e-7,
+            "scale": 9.661398769455008e-8
+          }
+        },
+        {
+          "k": 18,
+          "vsInterpreter": {
+            "update": 1.0000570952424939,
+            "updateAt": "b0.ln1.g",
+            "adamState": 2.1267008511936402e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.457085453025691e-7,
+            "scale": 1.526028844752835e-7
+          }
+        },
+        {
+          "k": 19,
+          "vsInterpreter": {
+            "update": 1.0000648592655836,
+            "updateAt": "b2.ln2.g",
+            "adamState": 1.9640311178345992e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 4.6241821334155005e-8,
+            "scale": 8.22228076647343e-9
+          }
+        }
+      ],
+      "ln-bias-lr": [
+        {
+          "k": 0,
+          "vsInterpreter": {
+            "update": 0.04999922764882567,
+            "updateAt": "b4.ln2.b",
+            "adamState": 0.0000017572875573253502,
+            "adamStateAt": "v.b2.ln1.b",
+            "loss": 0.0000016624819368255466,
+            "scale": 1.0768253836899884e-7
+          }
+        },
+        {
+          "k": 1,
+          "vsInterpreter": {
+            "update": 0.0499990455851328,
+            "updateAt": "b4.ln2.b",
+            "adamState": 0.0000011895114694100419,
+            "adamStateAt": "v.headb",
+            "loss": 2.8483963947605694e-7,
+            "scale": 6.1889587599183e-8
+          }
+        },
+        {
+          "k": 2,
+          "vsInterpreter": {
+            "update": 0.0499992253354916,
+            "updateAt": "b4.ln2.b",
+            "adamState": 8.964238348926331e-7,
+            "adamStateAt": "v.b1.ln1.g",
+            "loss": 1.1119018107013404e-7,
+            "scale": 2.4990968767321732e-8
+          }
+        },
+        {
+          "k": 3,
+          "vsInterpreter": {
+            "update": 0.04999977962027475,
+            "updateAt": "b4.ln2.b",
+            "adamState": 4.795839478292673e-7,
+            "adamStateAt": "v.b1.ln2.b",
+            "loss": 1.0304475033178883e-8,
+            "scale": 2.800890751418419e-8
+          }
+        },
+        {
+          "k": 4,
+          "vsInterpreter": {
+            "update": 0.049999778265723355,
+            "updateAt": "b4.ln2.b",
+            "adamState": 4.5946009308198816e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 3.04328114950112e-7,
+            "scale": 4.233906790870904e-8
+          }
+        },
+        {
+          "k": 5,
+          "vsInterpreter": {
+            "update": 0.049999939742773114,
+            "updateAt": "b4.ln2.b",
+            "adamState": 3.8170467343551903e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.186364820294262e-8,
+            "scale": 8.916914883364185e-8
+          }
+        },
+        {
+          "k": 6,
+          "vsInterpreter": {
+            "update": 0.049999801710895374,
+            "updateAt": "b4.ln2.b",
+            "adamState": 3.760681466143899e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 1.4034389003461961e-7,
+            "scale": 7.758018667705515e-8
+          }
+        },
+        {
+          "k": 7,
+          "vsInterpreter": {
+            "update": 0.0499996187329047,
+            "updateAt": "b4.ln2.b",
+            "adamState": 4.296901149771799e-7,
+            "adamStateAt": "v.b3.ln1.g",
+            "loss": 9.9880541986196e-8,
+            "scale": 5.392686156532257e-8
+          }
+        },
+        {
+          "k": 8,
+          "vsInterpreter": {
+            "update": 0.04999992879187342,
+            "updateAt": "b4.ln2.b",
+            "adamState": 2.1540510796190044e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.0000013169645645310501,
+            "scale": 8.041193773159986e-8
+          }
+        },
+        {
+          "k": 9,
+          "vsInterpreter": {
+            "update": 0.04999994226613362,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.827666097932189e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.590668478660938e-8,
+            "scale": 7.48213305611302e-8
+          }
+        },
+        {
+          "k": 10,
+          "vsInterpreter": {
+            "update": 0.04999982310800989,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.8693999688016437e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.085968414777583e-7,
+            "scale": 9.968547576846233e-9
+          }
+        },
+        {
+          "k": 11,
+          "vsInterpreter": {
+            "update": 0.0499998569255536,
+            "updateAt": "b4.ln2.b",
+            "adamState": 2.496213789635694e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.2440649852989203e-7,
+            "scale": 3.317089241325013e-8
+          }
+        },
+        {
+          "k": 12,
+          "vsInterpreter": {
+            "update": 0.04999996100306096,
+            "updateAt": "b4.ln2.b",
+            "adamState": 2.4708956037366246e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 3.4516511636091786e-7,
+            "scale": 7.166667599028141e-8
+          }
+        },
+        {
+          "k": 13,
+          "vsInterpreter": {
+            "update": 0.049999801597567416,
+            "updateAt": "b4.ln2.b",
+            "adamState": 2.2089354865020485e-7,
+            "adamStateAt": "v.b2.ln2.g",
+            "loss": 5.7851352053478146e-8,
+            "scale": 1.6622563125452345e-8
+          }
+        },
+        {
+          "k": 14,
+          "vsInterpreter": {
+            "update": 0.04999985442975762,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.7479308388148782e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.970629992993836e-7,
+            "scale": 2.1706703274693568e-7
+          }
+        },
+        {
+          "k": 15,
+          "vsInterpreter": {
+            "update": 0.04999986731188216,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.725341431477499e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.901327347632948e-7,
+            "scale": 1.7231963364913917e-8
+          }
+        },
+        {
+          "k": 16,
+          "vsInterpreter": {
+            "update": 0.0499999965834659,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.832707139183639e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.090237367579365e-8,
+            "scale": 1.5227716019498612e-7
+          }
+        },
+        {
+          "k": 17,
+          "vsInterpreter": {
+            "update": 0.04999985609102387,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.4726023148547254e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 1.628862266015486e-7,
+            "scale": 9.661398769455008e-8
+          }
+        },
+        {
+          "k": 18,
+          "vsInterpreter": {
+            "update": 0.04999984117807494,
+            "updateAt": "b4.ln2.b",
+            "adamState": 2.1267008511936402e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.457085453025691e-7,
+            "scale": 1.526028844752835e-7
+          }
+        },
+        {
+          "k": 19,
+          "vsInterpreter": {
+            "update": 0.04999987673317942,
+            "updateAt": "b4.ln2.b",
+            "adamState": 1.9640311178345992e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 4.6241821334155005e-8,
+            "scale": 8.22228076647343e-9
+          }
+        }
+      ],
+      "exp-kernel": [
+        {
+          "k": 0,
+          "vsInterpreter": {
+            "update": 0.0019292857164875743,
+            "updateAt": "b3.ln1.g",
+            "adamState": 0.0000017567983079426653,
+            "adamStateAt": "v.b2.ln1.b",
+            "loss": 0.0002153910923106108,
+            "scale": 1.0768253836899884e-7
+          }
+        },
+        {
+          "k": 1,
+          "vsInterpreter": {
+            "update": 0.0032458976578332017,
+            "updateAt": "b1.ln2.g",
+            "adamState": 0.000001235626016655658,
+            "adamStateAt": "v.b1.ln1.g",
+            "loss": 0.00021749938208952878,
+            "scale": 6.1889587599183e-8
+          }
+        },
+        {
+          "k": 2,
+          "vsInterpreter": {
+            "update": 0.002209459948913933,
+            "updateAt": "b4.ln2.g",
+            "adamState": 8.224865283256203e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.00021777061445031834,
+            "scale": 2.4990968767321732e-8
+          }
+        },
+        {
+          "k": 3,
+          "vsInterpreter": {
+            "update": 0.0016758892030270091,
+            "updateAt": "b1.ln2.g",
+            "adamState": 5.3064053082122e-7,
+            "adamStateAt": "v.b1.ln2.b",
+            "loss": 0.00021823861466478898,
+            "scale": 2.800890751418419e-8
+          }
+        },
+        {
+          "k": 4,
+          "vsInterpreter": {
+            "update": 0.0013454300624485733,
+            "updateAt": "b3.ln2.g",
+            "adamState": 5.677542046569004e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.00022043206915693976,
+            "scale": 7.367254605280874e-8
+          }
+        },
+        {
+          "k": 5,
+          "vsInterpreter": {
+            "update": 0.0011315007993363665,
+            "updateAt": "b3.ln2.g",
+            "adamState": 3.8394047836034335e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 0.0002205663385875468,
+            "scale": 2.8240256218807138e-8
+          }
+        },
+        {
+          "k": 6,
+          "vsInterpreter": {
+            "update": 0.00100128379435717,
+            "updateAt": "b4.ln1.g",
+            "adamState": 3.7723230886327354e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 0.00022278505881491098,
+            "scale": 7.758018667705515e-8
+          }
+        },
+        {
+          "k": 7,
+          "vsInterpreter": {
+            "update": 0.0008916629792841378,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.3147460807057666e-7,
+            "adamStateAt": "v.b3.ln1.g",
+            "loss": 0.00022412316805116598,
+            "scale": 1.7212011863172608e-7
+          }
+        },
+        {
+          "k": 8,
+          "vsInterpreter": {
+            "update": 0.0007961471051216164,
+            "updateAt": "b3.ln2.g",
+            "adamState": 2.2868117639749198e-7,
+            "adamStateAt": "v.b2.ln2.g",
+            "loss": 0.00022562444415454507,
+            "scale": 8.041193773159986e-8
+          }
+        },
+        {
+          "k": 9,
+          "vsInterpreter": {
+            "update": 0.0007076428916313885,
+            "updateAt": "b2.ln1.g",
+            "adamState": 2.2828993491195804e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 0.0002277465922309703,
+            "scale": 7.48213305611302e-8
+          }
+        },
+        {
+          "k": 10,
+          "vsInterpreter": {
+            "update": 0.0006314625176154235,
+            "updateAt": "b1.ln2.g",
+            "adamState": 2.3787567866748693e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 0.00023015064943626975,
+            "scale": 1.0523147191862058e-7
+          }
+        },
+        {
+          "k": 11,
+          "vsInterpreter": {
+            "update": 0.0005948518681543033,
+            "updateAt": "b4.ln2.g",
+            "adamState": 2.3008147111699753e-7,
+            "adamStateAt": "v.headb",
+            "loss": 0.00023275411851196874,
+            "scale": 3.317089241325013e-8
+          }
+        },
+        {
+          "k": 12,
+          "vsInterpreter": {
+            "update": 0.0005554343713727575,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.9629656135300095e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 0.00023530986270360913,
+            "scale": 7.166667599028141e-8
+          }
+        },
+        {
+          "k": 13,
+          "vsInterpreter": {
+            "update": 0.0005173376990060856,
+            "updateAt": "b1.ln2.g",
+            "adamState": 2.4170856804841397e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 0.00023803079128324457,
+            "scale": 9.322117280741678e-8
+          }
+        },
+        {
+          "k": 14,
+          "vsInterpreter": {
+            "update": 0.00048541442169677807,
+            "updateAt": "b0.ln2.g",
+            "adamState": 1.5296265916917882e-7,
+            "adamStateAt": "v.head",
+            "loss": 0.0002430370880465278,
+            "scale": 1.0663437124891777e-7
+          }
+        },
+        {
+          "k": 15,
+          "vsInterpreter": {
+            "update": 0.00046266735069308275,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.4490462796816878e-7,
+            "adamStateAt": "v.b0.ln1.g",
+            "loss": 0.00024651823191597437,
+            "scale": 1.7231963364913917e-8
+          }
+        },
+        {
+          "k": 16,
+          "vsInterpreter": {
+            "update": 0.00043019235097799485,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.8058016411949666e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 0.0002474776513848235,
+            "scale": 1.5227716019498612e-7
+          }
+        },
+        {
+          "k": 17,
+          "vsInterpreter": {
+            "update": 0.000403822215062582,
+            "updateAt": "b4.ln1.g",
+            "adamState": 2.0068357697654973e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 0.0002496969349457911,
+            "scale": 9.661398769455008e-8
+          }
+        },
+        {
+          "k": 18,
+          "vsInterpreter": {
+            "update": 0.0003801102945093071,
+            "updateAt": "b1.ln2.g",
+            "adamState": 2.010750248773018e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 0.00025360416252583306,
+            "scale": 5.2371464936706335e-8
+          }
+        },
+        {
+          "k": 19,
+          "vsInterpreter": {
+            "update": 0.0003743080668180173,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.6552351193187488e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 0.0002571478533041432,
+            "scale": 8.22228076647343e-9
+          }
+        }
+      ]
+    },
+    "shared": {
+      "bias-off-by-one": [
+        {
+          "k": 0,
+          "vsInterpreter": {
+            "update": null,
+            "updateAt": "headb",
+            "adamState": 0.0000017572875573253502,
+            "adamStateAt": "v.b2.ln1.b",
+            "loss": 0.0000016624819368255466,
+            "scale": 1.0768253836899884e-7
+          },
+          "vsIndependent": {
+            "update": null,
+            "updateAt": "headb",
+            "adamState": 2.0338172675803115e-7,
+            "adamStateAt": "v.b1.bo",
+            "scale": 8.698379476351747e-8
+          }
+        },
+        {
+          "k": 1,
+          "vsInterpreter": {
+            "update": 0.00239004726584459,
+            "updateAt": "b3.ln2.g",
+            "adamState": 0.0000011895114694100419,
+            "adamStateAt": "v.headb",
+            "loss": 2.8483963947605694e-7,
+            "scale": 6.1889587599183e-8
+          },
+          "vsIndependent": {
+            "update": 0.34742838649212454,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.0565992493724563e-7,
+            "adamStateAt": "v.b0.ln1.g",
+            "scale": 5.536868434471693e-8
+          }
+        },
+        {
+          "k": 2,
+          "vsInterpreter": {
+            "update": 0.0018893258388269225,
+            "updateAt": "b4.ln2.g",
+            "adamState": 8.964238348926331e-7,
+            "adamStateAt": "v.b1.ln1.g",
+            "loss": 1.1119018107013404e-7,
+            "scale": 2.4990968767321732e-8
+          },
+          "vsIndependent": {
+            "update": 0.1677422711145895,
+            "updateAt": "b2.ln2.g",
+            "adamState": 5.489036612169073e-8,
+            "adamStateAt": "v.b1.b2",
+            "scale": 3.371888868623061e-8
+          }
+        },
+        {
+          "k": 3,
+          "vsInterpreter": {
+            "update": 0.0016309190028743602,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.795839478292673e-7,
+            "adamStateAt": "v.b1.ln2.b",
+            "loss": 1.0304475033178883e-8,
+            "scale": 2.800890751418419e-8
+          },
+          "vsIndependent": {
+            "update": 0.10208750109024232,
+            "updateAt": "b0.ln1.g",
+            "adamState": 6.78793964159544e-8,
+            "adamStateAt": "v.b4.ln2.g",
+            "scale": 2.0818404466748517e-8
+          }
+        },
+        {
+          "k": 4,
+          "vsInterpreter": {
+            "update": 0.001322758217637158,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.5946009308198816e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 3.04328114950112e-7,
+            "scale": 4.233906790870904e-8
+          },
+          "vsIndependent": {
+            "update": 0.0679051645468632,
+            "updateAt": "lnf.g",
+            "adamState": 7.684449022526894e-8,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 7.243257640869745e-8
+          }
+        },
+        {
+          "k": 5,
+          "vsInterpreter": {
+            "update": 0.0011066372846499672,
+            "updateAt": "b3.ln2.g",
+            "adamState": 3.8170467343551903e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.186364820294262e-8,
+            "scale": 8.916914883364185e-8
+          },
+          "vsIndependent": {
+            "update": 0.047274243314182667,
+            "updateAt": "b1.ln2.g",
+            "adamState": 6.032690506616544e-8,
+            "adamStateAt": "v.b3.ln1.b",
+            "scale": 7.768326671589489e-8
+          }
+        },
+        {
+          "k": 6,
+          "vsInterpreter": {
+            "update": 0.0009776573264939942,
+            "updateAt": "b1.ln2.g",
+            "adamState": 3.760681466143899e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 1.4034389003461961e-7,
+            "scale": 7.758018667705515e-8
+          },
+          "vsIndependent": {
+            "update": 0.033475054053472016,
+            "updateAt": "b2.ln1.g",
+            "adamState": 7.337174858409426e-8,
+            "adamStateAt": "v.headb",
+            "scale": 6.28852733236352e-8
+          }
+        },
+        {
+          "k": 7,
+          "vsInterpreter": {
+            "update": 0.0009007989235739551,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.296901149771799e-7,
+            "adamStateAt": "v.b3.ln1.g",
+            "loss": 9.9880541986196e-8,
+            "scale": 5.392686156532257e-8
+          },
+          "vsIndependent": {
+            "update": 0.02386682484865887,
+            "updateAt": "b0.ln1.g",
+            "adamState": 5.7392553972786486e-8,
+            "adamStateAt": "v.b1.b2",
+            "scale": 7.088641230751567e-8
+          }
+        },
+        {
+          "k": 8,
+          "vsInterpreter": {
+            "update": 0.0008120838720868024,
+            "updateAt": "b1.ln2.g",
+            "adamState": 2.1540510796190044e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.0000013169645645310501,
+            "scale": 8.041193773159986e-8
+          },
+          "vsIndependent": {
+            "update": 0.016653279086040525,
+            "updateAt": "b1.ln1.g",
+            "adamState": 6.141185229169275e-8,
+            "adamStateAt": "v.headb",
+            "scale": 6.428044447843159e-8
+          }
+        },
+        {
+          "k": 9,
+          "vsInterpreter": {
+            "update": 0.0007344366647540515,
+            "updateAt": "b3.ln2.g",
+            "adamState": 1.827666097932189e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.590668478660938e-8,
+            "scale": 7.48213305611302e-8
+          },
+          "vsIndependent": {
+            "update": 0.011270957821304533,
+            "updateAt": "b1.ln2.g",
+            "adamState": 6.217183437059893e-8,
+            "adamStateAt": "v.lnf.g",
+            "scale": 9.048960143543546e-8
+          }
+        },
+        {
+          "k": 10,
+          "vsInterpreter": {
+            "update": 0.0006931306842248197,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.8693999688016437e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.085968414777583e-7,
+            "scale": 9.968547576846233e-9
+          },
+          "vsIndependent": {
+            "update": 0.007112078102407411,
+            "updateAt": "b0.ln1.g",
+            "adamState": 5.309905550905325e-8,
+            "adamStateAt": "m.b0.ln1.g",
+            "scale": 1.5919391686504237e-8
+          }
+        },
+        {
+          "k": 11,
+          "vsInterpreter": {
+            "update": 0.0006149629460862767,
+            "updateAt": "b4.ln2.g",
+            "adamState": 2.496213789635694e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.2440649852989203e-7,
+            "scale": 3.317089241325013e-8
+          },
+          "vsIndependent": {
+            "update": 0.0038129083606825626,
+            "updateAt": "b1.ln2.g",
+            "adamState": 7.133238211231427e-8,
+            "adamStateAt": "v.b4.ln2.g",
+            "scale": 2.0437429955078115e-8
+          }
+        },
+        {
+          "k": 12,
+          "vsInterpreter": {
+            "update": 0.0005892362454495086,
+            "updateAt": "b3.ln2.g",
+            "adamState": 2.4708956037366246e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 3.4516511636091786e-7,
+            "scale": 7.166667599028141e-8
+          },
+          "vsIndependent": {
+            "update": 0.0012276732435590632,
+            "updateAt": "b3.ln2.g",
+            "adamState": 6.271067256230236e-8,
+            "adamStateAt": "m.b3.ln2.g",
+            "scale": 8.825788210131368e-8
+          }
+        },
+        {
+          "k": 13,
+          "vsInterpreter": {
+            "update": 0.0004974031608467954,
+            "updateAt": "b1.ln2.g",
+            "adamState": 2.2089354865020485e-7,
+            "adamStateAt": "v.b2.ln2.g",
+            "loss": 5.7851352053478146e-8,
+            "scale": 1.6622563125452345e-8
+          },
+          "vsIndependent": {
+            "update": 0.001247671082122179,
+            "updateAt": "b2.ln2.g",
+            "adamState": 6.267394080950505e-8,
+            "adamStateAt": "v.headb",
+            "scale": 4.273697327888425e-8
+          }
+        },
+        {
+          "k": 14,
+          "vsInterpreter": {
+            "update": 0.0004901165938413126,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.7479308388148782e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.970629992993836e-7,
+            "scale": 2.1706703274693568e-7
+          },
+          "vsIndependent": {
+            "update": 0.002894850411939298,
+            "updateAt": "b0.ln2.g",
+            "adamState": 8.292602285404353e-8,
+            "adamStateAt": "v.b2.ln2.g",
+            "scale": 2.233413530544411e-7
+          }
+        },
+        {
+          "k": 15,
+          "vsInterpreter": {
+            "update": 0.0004588772752761556,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.725341431477499e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.901327347632948e-7,
+            "scale": 1.7231963364913917e-8
+          },
+          "vsIndependent": {
+            "update": 0.004326692509561003,
+            "updateAt": "b0.ln1.g",
+            "adamState": 4.7710989672533734e-8,
+            "adamStateAt": "m.b1.ln1.g",
+            "scale": 1.1490152944297762e-8
+          }
+        },
+        {
+          "k": 16,
+          "vsInterpreter": {
+            "update": 0.0004613718948480227,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.832707139183639e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.090237367579365e-8,
+            "scale": 1.5227716019498612e-7
+          },
+          "vsIndependent": {
+            "update": 0.005421320389562031,
+            "updateAt": "lnf.g",
+            "adamState": 5.792345899050455e-8,
+            "adamStateAt": "m.b4.ln2.g",
+            "scale": 1.1600824214893389e-7
+          }
+        },
+        {
+          "k": 17,
+          "vsInterpreter": {
+            "update": 0.0004374617439258772,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.4726023148547254e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 1.628862266015486e-7,
+            "scale": 9.661398769455008e-8
+          },
+          "vsIndependent": {
+            "update": 0.006353929166372148,
+            "updateAt": "lnf.g",
+            "adamState": 5.645656088827795e-8,
+            "adamStateAt": "v.b2.ln2.g",
+            "scale": 7.196380384671259e-8
+          }
+        },
+        {
+          "k": 18,
+          "vsInterpreter": {
+            "update": 0.0003987227557155881,
+            "updateAt": "b0.ln2.g",
+            "adamState": 2.1267008511936402e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.457085453025691e-7,
+            "scale": 1.526028844752835e-7
+          },
+          "vsIndependent": {
+            "update": 0.007113213261696046,
+            "updateAt": "b1.ln2.g",
+            "adamState": 6.19088967357587e-8,
+            "adamStateAt": "v.headb",
+            "scale": 1.4427489958346575e-7
+          }
+        },
+        {
+          "k": 19,
+          "vsInterpreter": {
+            "update": 0.00038110671820652093,
+            "updateAt": "b2.ln1.g",
+            "adamState": 1.9640311178345992e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 4.6241821334155005e-8,
+            "scale": 8.22228076647343e-9
+          },
+          "vsIndependent": {
+            "update": 0.007755205767083522,
+            "updateAt": "b1.ln1.g",
+            "adamState": 5.613526466554327e-8,
+            "adamStateAt": "v.b0.ln2.g",
+            "scale": 2.5285700557608535e-8
+          }
+        }
+      ],
+      "clip-skip-headb": [
+        {
+          "k": 0,
+          "vsInterpreter": {
+            "update": 0.0019241775655762176,
+            "updateAt": "b3.ln1.g",
+            "adamState": 0.00000179770960109541,
+            "adamStateAt": "v.b1.b2",
+            "loss": 0.0000016624819368255466,
+            "scale": 3.4078174467376976e-8
+          },
+          "vsIndependent": {
+            "update": 0.001929292041524677,
+            "updateAt": "b3.ln1.g",
+            "adamState": 0.013065740346647422,
+            "adamStateAt": "v.b0.ln1.g",
+            "scale": 0.006511642712026297
+          }
+        },
+        {
+          "k": 1,
+          "vsInterpreter": {
+            "update": 0.0032569958285718396,
+            "updateAt": "b1.ln2.g",
+            "adamState": 0.0000012344927042133875,
+            "adamStateAt": "v.headb",
+            "loss": 2.8483963947605694e-7,
+            "scale": 1.249349435898666e-7
+          },
+          "vsIndependent": {
+            "update": 0.003618934505812583,
+            "updateAt": "b1.ln2.g",
+            "adamState": 0.0077998212582349935,
+            "adamStateAt": "v.b1.ln1.g",
+            "scale": 0.0065613276573541195
+          }
+        },
+        {
+          "k": 2,
+          "vsInterpreter": {
+            "update": 0.002267137570091844,
+            "updateAt": "b4.ln2.g",
+            "adamState": 9.525080282557183e-7,
+            "adamStateAt": "v.b1.ln1.g",
+            "loss": 1.1119018107013404e-7,
+            "scale": 3.599578906657928e-8
+          },
+          "vsIndependent": {
+            "update": 0.0023984515084960667,
+            "updateAt": "b4.ln2.g",
+            "adamState": 0.005190153968323074,
+            "adamStateAt": "v.pos",
+            "scale": 0.006450402169372886
+          }
+        },
+        {
+          "k": 3,
+          "vsInterpreter": {
+            "update": 0.0017356127619830093,
+            "updateAt": "b3.ln2.g",
+            "adamState": 4.798637055787042e-7,
+            "adamStateAt": "v.b1.ln2.b",
+            "loss": 1.0304475033178883e-8,
+            "scale": 8.747938958544367e-9
+          },
+          "vsIndependent": {
+            "update": 0.0019778517499380844,
+            "updateAt": "b3.ln2.g",
+            "adamState": 0.004307721367197346,
+            "adamStateAt": "v.b0.wq",
+            "scale": 0.0067338305697020725
+          }
+        },
+        {
+          "k": 4,
+          "vsInterpreter": {
+            "update": 0.0013125539789010977,
+            "updateAt": "b3.ln2.g",
+            "adamState": 4.407027330440225e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 3.04328114950112e-7,
+            "scale": 8.428750279664952e-8
+          },
+          "vsIndependent": {
+            "update": 0.0015685493566756248,
+            "updateAt": "b0.ln2.g",
+            "adamState": 0.003649868654104722,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 0.0066082101743004575
+          }
+        },
+        {
+          "k": 5,
+          "vsInterpreter": {
+            "update": 0.0011355602757995526,
+            "updateAt": "b2.ln1.g",
+            "adamState": 3.7803204347242797e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.186364820294262e-8,
+            "scale": 8.886990523509053e-8
+          },
+          "vsIndependent": {
+            "update": 0.0013054064132917895,
+            "updateAt": "b3.ln2.g",
+            "adamState": 0.002851317995226691,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 0.00656525931017761
+          }
+        },
+        {
+          "k": 6,
+          "vsInterpreter": {
+            "update": 0.0009936198404563894,
+            "updateAt": "b1.ln2.g",
+            "adamState": 3.863774707949564e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 1.4034389003461961e-7,
+            "scale": 1.477711432463871e-7
+          },
+          "vsIndependent": {
+            "update": 0.0012274702621906173,
+            "updateAt": "b4.ln2.g",
+            "adamState": 0.0024265545037762955,
+            "adamStateAt": "v.b0.wq",
+            "scale": 0.006438863269311595
+          }
+        },
+        {
+          "k": 7,
+          "vsInterpreter": {
+            "update": 0.0009433099896340825,
+            "updateAt": "b1.ln2.g",
+            "adamState": 4.520254810792629e-7,
+            "adamStateAt": "v.b3.ln1.g",
+            "loss": 9.9880541986196e-8,
+            "scale": 8.777212157893084e-8
+          },
+          "vsIndependent": {
+            "update": 0.001096244654015378,
+            "updateAt": "b3.ln2.g",
+            "adamState": 0.002029443335238758,
+            "adamStateAt": "v.head",
+            "scale": 0.006478007029570631
+          }
+        },
+        {
+          "k": 8,
+          "vsInterpreter": {
+            "update": 0.000815633140450037,
+            "updateAt": "b4.ln2.g",
+            "adamState": 2.400433700639915e-7,
+            "adamStateAt": "v.b4.ln2.g",
+            "loss": 0.0000013169645645310501,
+            "scale": 1.5637847032046767e-7
+          },
+          "vsIndependent": {
+            "update": 0.0009948275045133911,
+            "updateAt": "b3.ln2.g",
+            "adamState": 0.0019555441325604774,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 0.006419024585079392
+          }
+        },
+        {
+          "k": 9,
+          "vsInterpreter": {
+            "update": 0.0007313633319272419,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.9140947412961702e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.590668478660938e-8,
+            "scale": 1.2168436355654767e-7
+          },
+          "vsIndependent": {
+            "update": 0.0009527430966698561,
+            "updateAt": "b1.ln2.g",
+            "adamState": 0.0016738384692207519,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 0.006476876954833478
+          }
+        },
+        {
+          "k": 10,
+          "vsInterpreter": {
+            "update": 0.0006465671385025443,
+            "updateAt": "b4.ln2.g",
+            "adamState": 2.054896647785908e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 4.085968414777583e-7,
+            "scale": 6.200478939695145e-9
+          },
+          "vsIndependent": {
+            "update": 0.0008703602136232035,
+            "updateAt": "pos",
+            "adamState": 0.001565206750224181,
+            "adamStateAt": "v.b0.ln2.g",
+            "scale": 0.006285444345800638
+          }
+        },
+        {
+          "k": 11,
+          "vsInterpreter": {
+            "update": 0.0006256109670128786,
+            "updateAt": "b4.ln2.g",
+            "adamState": 3.065550587587675e-7,
+            "adamStateAt": "v.headb",
+            "loss": 4.2440649852989203e-7,
+            "scale": 7.183256536409997e-8
+          },
+          "vsIndependent": {
+            "update": 0.0008890465362514846,
+            "updateAt": "b4.ln2.g",
+            "adamState": 0.0016237820222318095,
+            "adamStateAt": "v.head",
+            "scale": 0.006434269969924195
+          }
+        },
+        {
+          "k": 12,
+          "vsInterpreter": {
+            "update": 0.0005497325133292047,
+            "updateAt": "b2.ln1.g",
+            "adamState": 2.2014947976406103e-7,
+            "adamStateAt": "v.b0.ln2.g",
+            "loss": 3.4516511636091786e-7,
+            "scale": 1.1618774391029149e-7
+          },
+          "vsIndependent": {
+            "update": 0.0008356057860614712,
+            "updateAt": "b0.ln2.g",
+            "adamState": 0.0015408366299689766,
+            "adamStateAt": "v.b1.ln2.g",
+            "scale": 0.006221703095602549
+          }
+        },
+        {
+          "k": 13,
+          "vsInterpreter": {
+            "update": 0.0005274488154745165,
+            "updateAt": "b4.ln2.g",
+            "adamState": 2.312889261936761e-7,
+            "adamStateAt": "v.b2.ln2.g",
+            "loss": 5.7851352053478146e-8,
+            "scale": 9.54241474168951e-9
+          },
+          "vsIndependent": {
+            "update": 0.0007824190905838807,
+            "updateAt": "pos",
+            "adamState": 0.001433487623158975,
+            "adamStateAt": "v.b3.ln2.g",
+            "scale": 0.005987624939036145
+          }
+        },
+        {
+          "k": 14,
+          "vsInterpreter": {
+            "update": 0.00048423455822181697,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.5751282725855027e-7,
+            "adamStateAt": "v.head",
+            "loss": 4.970629992993836e-7,
+            "scale": 1.4607522738823394e-7
+          },
+          "vsIndependent": {
+            "update": 0.0007925581521690448,
+            "updateAt": "pos",
+            "adamState": 0.0013972266389492023,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.00606109914037664
+          }
+        },
+        {
+          "k": 15,
+          "vsInterpreter": {
+            "update": 0.00045707626336716076,
+            "updateAt": "b4.ln2.g",
+            "adamState": 1.6188347610484505e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 4.901327347632948e-7,
+            "scale": 8.231518290241372e-9
+          },
+          "vsIndependent": {
+            "update": 0.0007794311374951807,
+            "updateAt": "pos",
+            "adamState": 0.001415854191838873,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.00596322333030915
+          }
+        },
+        {
+          "k": 16,
+          "vsInterpreter": {
+            "update": 0.000419340031988273,
+            "updateAt": "b2.ln1.g",
+            "adamState": 1.8386675999981023e-7,
+            "adamStateAt": "v.b1.ln2.g",
+            "loss": 7.090237367579365e-8,
+            "scale": 1.9827445395042716e-7
+          },
+          "vsIndependent": {
+            "update": 0.0007834860463784793,
+            "updateAt": "pos",
+            "adamState": 0.0013303280885637529,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.005980762623436815
+          }
+        },
+        {
+          "k": 17,
+          "vsInterpreter": {
+            "update": 0.0003966111595934588,
+            "updateAt": "b3.ln2.g",
+            "adamState": 1.7349293584477228e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 1.628862266015486e-7,
+            "scale": 4.410596866594663e-8
+          },
+          "vsIndependent": {
+            "update": 0.0007857960012773969,
+            "updateAt": "pos",
+            "adamState": 0.0012229087815594333,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.00576376697417535
+          }
+        },
+        {
+          "k": 18,
+          "vsInterpreter": {
+            "update": 0.0003884600871135919,
+            "updateAt": "b3.ln1.g",
+            "adamState": 1.967984673883421e-7,
+            "adamStateAt": "v.lnf.g",
+            "loss": 4.457085453025691e-7,
+            "scale": 1.5202538172127433e-7
+          },
+          "vsIndependent": {
+            "update": 0.0007613912797342707,
+            "updateAt": "pos",
+            "adamState": 0.0014390352651690833,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.005663018968829788
+          }
+        },
+        {
+          "k": 19,
+          "vsInterpreter": {
+            "update": 0.00038624390173525676,
+            "updateAt": "b1.ln2.g",
+            "adamState": 1.9682343246725333e-7,
+            "adamStateAt": "v.b3.ln2.g",
+            "loss": 4.6241821334155005e-8,
+            "scale": 7.053962380924369e-9
+          },
+          "vsIndependent": {
+            "update": 0.0007753047546813301,
+            "updateAt": "pos",
+            "adamState": 0.0012675413067446148,
+            "adamStateAt": "v.lnf.g",
+            "scale": 0.005556608298317222
+          }
+        }
+      ]
+    }
+  },
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "seconds": 546.038799999997,
+  "done": true
+}

@@ -1,0 +1,273 @@
+{
+  "criteriaSha256": "c4299c5b561dcbe580c72c794a95120721e9cdad7aa5e2781eafd8422bbe574a",
+  "node": "v26.13.1",
+  "d1": {
+    "violations": [],
+    "sabotage": {
+      "whole-text": [
+        "T=128: sampler bound 144475 + 129 > 130143",
+        "T=128: drawn offset 144404",
+        "T=64: sampler bound 144539 + 65 > 130143",
+        "T=64: drawn offset 144468"
+      ],
+      "off-by-one": [
+        "T=128: sampler bound 130015 + 129 > 130143",
+        "T=64: sampler bound 130079 + 65 > 130143"
+      ]
+    }
+  },
+  "d2": {
+    "real": {
+      "rowSumError": 3.774758283725532e-15,
+      "disagreement": 0,
+      "unigram": {
+        "validation": 3.199568354446776,
+        "targets": 7168
+      },
+      "bigram": {
+        "chosenK": 0.1,
+        "validation": 2.410631233759953,
+        "perK": [
+          {
+            "k": 0.01,
+            "validation": 2.412572386316712,
+            "targets": 7168,
+            "independent": 2.412572386316712,
+            "disagreement": 0
+          },
+          {
+            "k": 0.1,
+            "validation": 2.410631233759953,
+            "targets": 7168,
+            "independent": 2.410631233759953,
+            "disagreement": 0
+          },
+          {
+            "k": 0.5,
+            "validation": 2.4191956176372185,
+            "targets": 7168,
+            "independent": 2.4191956176372185,
+            "disagreement": 0
+          },
+          {
+            "k": 1,
+            "validation": 2.4303368462527204,
+            "targets": 7168,
+            "independent": 2.4303368462527204,
+            "disagreement": 0
+          }
+        ]
+      }
+    },
+    "sabotage": {
+      "align": {
+        "rowSumError": 3.774758283725532e-15,
+        "disagreement": 1.6491420523078018,
+        "unigram": {
+          "validation": 3.199568354446776,
+          "targets": 7168
+        },
+        "bigram": {
+          "chosenK": 1,
+          "validation": 4.965051577688119,
+          "perK": [
+            {
+              "k": 0.01,
+              "validation": 6.391246962828185,
+              "targets": 7168,
+              "independent": 2.412572386316712,
+              "disagreement": 1.6491420523078018
+            },
+            {
+              "k": 0.1,
+              "validation": 5.667459679216513,
+              "targets": 7168,
+              "independent": 2.410631233759953,
+              "disagreement": 1.3510272329694994
+            },
+            {
+              "k": 0.5,
+              "validation": 5.171356867728763,
+              "targets": 7168,
+              "independent": 2.4191956176372185,
+              "disagreement": 1.1376348526869138
+            },
+            {
+              "k": 1,
+              "validation": 4.965051577688119,
+              "targets": 7168,
+              "independent": 2.4303368462527204,
+              "disagreement": 1.0429479087821165
+            }
+          ]
+        }
+      },
+      "denominator": {
+        "rowSumError": 0.013333333333332087,
+        "disagreement": 0.00017225646963083525,
+        "unigram": {
+          "validation": 3.199568354446776,
+          "targets": 7168
+        },
+        "bigram": {
+          "chosenK": 0.1,
+          "validation": 2.4105740047411826,
+          "perK": [
+            {
+              "k": 0.01,
+              "validation": 2.4125662437579427,
+              "targets": 7168,
+              "independent": 2.412572386316712,
+              "disagreement": 0.0000025460619561190565
+            },
+            {
+              "k": 0.1,
+              "validation": 2.4105740047411826,
+              "targets": 7168,
+              "independent": 2.410631233759953,
+              "disagreement": 0.000023740262703443817
+            },
+            {
+              "k": 0.5,
+              "validation": 2.4189565002167184,
+              "targets": 7168,
+              "independent": 2.4191956176372185,
+              "disagreement": 0.00009884170538206887
+            },
+            {
+              "k": 1,
+              "validation": 2.429918205007571,
+              "targets": 7168,
+              "independent": 2.4303368462527204,
+              "disagreement": 0.00017225646963083525
+            }
+          ]
+        }
+      }
+    }
+  },
+  "d3b": {
+    "real": {
+      "computed": {
+        "norm": 2.012263394304818,
+        "active": true,
+        "clippedNormError": 4.971578704271451e-13,
+        "unclippedDifferingElements": null,
+        "graphScale": 0.49695283571213356,
+        "jsScale": 0.4969528357121281,
+        "scaleRelative": 1.0946899644646704e-14
+      },
+      "up10": {
+        "norm": 20.122633943048182,
+        "active": true,
+        "clippedNormError": 5.0959236830294685e-14,
+        "unclippedDifferingElements": null,
+        "graphScale": 0.04969528357123554,
+        "jsScale": 0.049695283571235496,
+        "scaleRelative": 8.377729319878858e-16
+      },
+      "below": {
+        "norm": 0.5000000000000003,
+        "active": false,
+        "clippedNormError": null,
+        "unclippedDifferingElements": 0,
+        "graphScale": 1,
+        "jsScale": 1,
+        "scaleRelative": 0
+      }
+    },
+    "sabotage": {
+      "no-clip": {
+        "computed": {
+          "norm": 2.012263394304818,
+          "active": true,
+          "clippedNormError": 1.012263394304818,
+          "unclippedDifferingElements": null,
+          "graphScale": 1,
+          "jsScale": 0.4969528357121281,
+          "scaleRelative": 1.0122633943058412
+        },
+        "up10": {
+          "norm": 20.122633943048182,
+          "active": true,
+          "clippedNormError": 19.122633943048182,
+          "unclippedDifferingElements": null,
+          "graphScale": 1,
+          "jsScale": 0.049695283571235496,
+          "scaleRelative": 19.122633943049227
+        },
+        "below": {
+          "norm": 0.5000000000000003,
+          "active": false,
+          "clippedNormError": null,
+          "unclippedDifferingElements": 0,
+          "graphScale": 1,
+          "jsScale": 1,
+          "scaleRelative": 0
+        }
+      },
+      "clip-per-tensor": {
+        "computed": {
+          "norm": 2.012263394304818,
+          "active": true,
+          "clippedNormError": 0.9943185925648319,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.49695283571213356,
+          "jsScale": 0.4969528357121281,
+          "scaleRelative": 1.0946899644646704e-14
+        },
+        "up10": {
+          "norm": 20.122633943048182,
+          "active": true,
+          "clippedNormError": 5.112604490558753,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.04969528357123554,
+          "jsScale": 0.049695283571235496,
+          "scaleRelative": 8.377729319878858e-16
+        },
+        "below": {
+          "norm": 0.5000000000000003,
+          "active": false,
+          "clippedNormError": null,
+          "unclippedDifferingElements": 0,
+          "graphScale": 1,
+          "jsScale": 1,
+          "scaleRelative": 0
+        }
+      },
+      "clip-skip-headb": {
+        "computed": {
+          "norm": 2.012263394304818,
+          "active": true,
+          "clippedNormError": 0.006511629185268042,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.500188808301107,
+          "jsScale": 0.4969528357121281,
+          "scaleRelative": 0.006511629185779336
+        },
+        "up10": {
+          "norm": 20.122633943048182,
+          "active": true,
+          "clippedNormError": 0.006511629185720791,
+          "unclippedDifferingElements": null,
+          "graphScale": 0.05001888083013317,
+          "jsScale": 0.049695283571235496,
+          "scaleRelative": 0.006511629185772063
+        },
+        "below": {
+          "norm": 0.5000000000000003,
+          "active": false,
+          "clippedNormError": null,
+          "unclippedDifferingElements": 0,
+          "graphScale": 1,
+          "jsScale": 1,
+          "scaleRelative": 0
+        }
+      }
+    }
+  },
+  "d3aSchedule": {
+    "differingSteps": 0,
+    "sabotageWarmupOffByOne": 600
+  }
+}

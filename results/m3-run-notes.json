@@ -1,0 +1,17 @@
+{
+  "about": "Events during M3's runs that affect how the results files should be read. Written as they were found; not criteria.",
+  "notes": [
+    {
+      "written": "2026-12-03",
+      "run": "D5 (results/m3-d5.json)",
+      "event": "The Mac was in sleep and dark-wake cycles while D5 ran: the macOS power log (pmset -g log) shows 'Entering Sleep state' at 02:02:20, 'DarkWake' at 02:13:35 and 'Entering Sleep state' at 03:13:35 (-0600), and m3-d5.json was written at 03:13.",
+      "effect": "D5 is complete (done: true, 100 of 100 steps for the GPU, float64 and all three sabotage series). Sleep pauses the computation but does not change its values, which are deterministic given each step's inputs. Its 'seconds' field (4023) is not a meaningful duration and is not used by any criterion."
+    },
+    {
+      "written": "2026-12-03",
+      "run": "D6 (results/m3-d6.json)",
+      "event": "D6 had not been started when the sleep was noticed; there was no interrupted D6 attempt. D6 and the training runs are run under macOS's built-in 'caffeinate -i -m', which prevents idle sleep while the command runs.",
+      "effect": "None on D6's values."
+    }
+  ]
+}

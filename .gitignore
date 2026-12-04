@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+checkpoints/*
+# the selected M3 checkpoint is committed (results/m3-selection.json records its SHA-256)
+!checkpoints/m3-peak-0.0005.f32

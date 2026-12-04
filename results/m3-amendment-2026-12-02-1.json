@@ -1,0 +1,44 @@
+{
+  "amendment": "M3 amendment 1",
+  "date": "2026-12-02",
+  "amends": { "file": "results/m3-criteria.json", "sha256": "c4299c5b561dcbe580c72c794a95120721e9cdad7aa5e2781eafd8422bbe574a", "criterion": "D4-teacher-forced-full" },
+  "written_after_failure": "This amendment was written after seeing D4 fail under the locked criteria. The failed run is kept unchanged as results/m3-d4.json and its verdict (fail) is reported in M3's results. The thresholds below are derived from float32 spacing and the WGSL specification's stated accuracies, not from the observed differences (3.25e-3 worst, 6.3e-4 at step 10); they were not evaluated on the recorded data before this file was locked.",
+  "why": [
+    "D4 failed on independent_update_relative: the GPU's per-tensor update differed from the plain-JS float64 reference by up to 3.25e-3 against a locked 1e-4. A read-only diagnosis found: (1) the GPU's Adam update equals a plain-JS float32 evaluation of the same formula, rounding every operation in the step graph's order, bitwise on all 28,160 LayerNorm-gain elements over the 20 steps; (2) every difference is at most 0.500 of the float32 spacing at the parameter's new value; (3) no element's |g * scale| is within 10x of Adam's eps. The parameters near 1.0 cannot store an update of about 1e-5 more finely than their float32 spacing (about 1.2e-7), so a per-tensor tolerance of 1e-4 on the update was unattainable in float32. Tensors other than the LayerNorm gains also exceeded 1e-4 (up to 1.72e-3); they were not analysed element by element.",
+    "D4's requirement that the bias-correction sabotage be caught by the plain-JS reference at every step failed at step 0 because the sabotaged step divides by zero, the comparison is NaN, JSON.stringify writes NaN as null, and the checker counted null as not caught. This is a harness defect."
+  ],
+  "changes": [
+    {
+      "id": "A1-independent-update-per-element",
+      "replaces": "D4 threshold independent_update_relative (1e-4, per tensor norm of the update)",
+      "how": "At each of the 20 matched steps, for every element of every parameter tensor: the plain-JS float64 reference (src/reference-adam.js, plain loops, no graph or vendored code) recomputes the parameter update from the GPU's own m and v after the step and the GPU's own beta powers after the step, all read back as float32 values taken exactly: bc1 = 1 - b1pow', bc2 = 1 - b2pow', update = (m' / bc1) / (sqrt(v' / bc2) + 1e-8), delta = lr32 * update, p_ref' = p - delta (p the GPU's parameter before the step).",
+      "threshold": "|p_gpu' - p_ref'| <= 0.5 * s + |delta| * 12 * 2^-23 for every element, where s = 2^(floor(log2(max(|p_gpu'|, |p_ref'|))) - 23), the float32 spacing at the larger of the two values (2^-149 if both are 0)",
+      "derivation": "0.5 * s: the final float32 store of p'. 12 * 2^-23 relative on delta: the WGSL accuracies along the update's chain, summed: m' / bc1 (division, 2.5 ULP), v' / bc2 (division, 2.5 ULP), sqrt (4.5 ULP, as 1 / inverseSqrt) plus half of its input's 2.5 ULP (1.25), + eps (0.5 ULP, no cancellation: both positive), the final division (2.5 ULP) and lr * update (0.5 ULP): 11.75 ULP, rounded up to 12, with 1 ULP taken as 2^-23 relative.",
+      "applies_to": "every parameter tensor, every element; one element over the bound at any step is a fail"
+    },
+    {
+      "id": "A2-beta-powers",
+      "adds": "D4 check of the GPU's beta powers after each step",
+      "threshold": "|b1pow'_gpu - 0.9^(t + 1)| / 0.9^(t + 1) <= (t + 1) * 2^-22, and the same for b2pow' with 0.99, where t is the matched step (0-based)",
+      "derivation": "one float32 multiplication per step (0.5 ULP) plus the float32 representation error of the constant (at most 0.5 ULP) per step, (t + 1) * 2^-23, doubled for margin to (t + 1) * 2^-22"
+    },
+    {
+      "id": "A3-unchanged",
+      "text": "Unchanged: the plain-JS Adam-state comparison (m and v from the GPU's gradients, independent_adam_state_relative 1e-5), the clipping-scale comparisons (independent_clip_scale_relative 1e-5, at the matched steps and at D3(b)'s points), every interpreter-comparison threshold (update 1e-2, Adam state 1e-3, loss 1e-5), and all other criteria."
+    },
+    {
+      "id": "A4-non-finite-values",
+      "text": "Results files store non-finite numbers as the strings \"NaN\", \"Infinity\" or \"-Infinity\", never null. In a real run any non-finite compared value is a fail; in a sabotage run any non-finite compared value counts as detected."
+    },
+    {
+      "id": "A5-records",
+      "text": "D4 is re-run in full under this amendment into results/m3-d4-amendment-1.json. results/m3-d4.json (the failed run) is kept unchanged. M3's results report D4 under the original criteria as fail, with this amendment's reason, and D4 under this amendment as measured. tools/m3.js refuses to run if this file's SHA-256 differs from the one recorded when it was locked."
+    }
+  ],
+  "sabotage_predictions": [
+    { "sabotage": "Adam bias correction one step off in the shared step graph (GPU and interpreter run the same wrong graph)", "check": "A1, the plain-JS per-element bound", "prediction": "caught at every matched step (at step 0 through non-finite values, A4)" },
+    { "sabotage": "GPU-only: b4.ln2.b updated at 1.05x the learning rate", "check": "the interpreter comparison (update_relative 1e-2 per tensor, unchanged)", "prediction": "caught" },
+    { "sabotage": "GPU-only: exp kernel x (1 + 2^-16)", "check": "A1 and the plain-JS Adam-state comparison", "prediction": "missed: the plain-JS reference uses the GPU's own gradients, so a kernel error before the optimizer is invisible to it. Recorded as missed or detected, whichever happens.", "fact_from_the_failed_run": "In results/m3-d4.json the interpreter comparison did detect this sabotage, through the loss (about 2.2e-4 against 1e-5), contrary to the original prediction that it would be missed; that comparison is unchanged and is expected to detect it again." },
+    { "sabotage": "headb left out of the global norm in the shared step graph", "check": "clipping-scale comparisons (unchanged)", "prediction": "caught at D3(b)'s clipping-active point; also at matched steps, since clipping was active at all 20 in the failed run" }
+  ]
+}
