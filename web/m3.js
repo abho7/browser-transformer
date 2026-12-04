@@ -17,7 +17,8 @@ import { sabotageExp } from '../src/node-local.js';
 
 const N_TRAIN = 130143, VAL_START = 130143, VAL_END = 137373;
 const mode = new URLSearchParams(location.search).get('mode');
-const FILES = { d4: 'm3-d4.json', d4a1: 'm3-d4-amendment-1.json', d5: 'm3-d5.json', d6: 'm3-d6.json', train: 'm3-train.json' };
+const FILES = { d4: 'm3-d4.json', d4a1: 'm3-d4-amendment-1.json', d5: 'm3-d5.json', d6: 'm3-d6.json', train: 'm3-train.json', test: 'm3-test-gpu.json' };
+const TEST_START = 137373, TEST_END = 144604;
 // Amendment 1, A4: non-finite numbers are written as strings, never as null.
 const finiteSafe = (k, v) => (typeof v === 'number' && !Number.isFinite(v) ? String(v) : v);
 const post = (name, obj) => fetch(`/results/${name}`, { method: 'POST', body: JSON.stringify(obj, finiteSafe, 2) + '\n' });
@@ -285,6 +286,50 @@ async function train() {
   return result;
 }
 
+/**
+ * The one test evaluation (run by tools/m3-test.js): the committed selected
+ * checkpoint's per-target loss on validation and test, on the GPU, plus D7's
+ * sabotaged evaluation (targets shifted by one position) on validation.
+ */
+async function testEval() {
+  const cfg = configs.full, T = cfg.T;
+  const sel = await (await fetch('/results/m3-selection.json')).json();
+  const buf = await (await fetch(`/${sel.selected.checkpoint.file}`)).arrayBuffer();
+  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== sel.selected.checkpoint.sha256) throw new Error('checkpoint SHA-256 does not match the selection');
+  const flat = new Float32Array(buf);
+  const params = {};
+  let o = 0;
+  for (const [n, shape] of paramSpec(V, cfg)) { const k = shape.reduce((a, b) => a * b, 1); params[n] = flat.subarray(o, o + k); o += k; }
+  if (o !== flat.length) throw new Error('checkpoint size does not match the model');
+  const ev = buildEvalGraph(V, 8, cfg);
+  ev.plan = plan(ev.graph, ev.lowered, ev.pinned);
+  ev.B = 8;
+  const enc = (chunk) => encodeBatch(chunk, V, T);
+  // Sabotage: each target is the input character itself, i.e. the targets moved back one position.
+  const encShifted = (chunk) => {
+    const x = new Float64Array(chunk.length * T * V), y = new Float64Array(chunk.length * T * V);
+    chunk.forEach((s, b) => { for (let t = 0; t < T; t++) { x[(b * T + t) * V + s[t]] = 1; y[(b * T + t) * V + s[t]] = 1; } });
+    return { x, y };
+  };
+  const summary = (ws) => {
+    let s = 0, n = 0, s2 = 0, n2 = 0;
+    for (const w of ws) for (let i = 0; i < w.length; i++) { s += w[i]; n++; if (i > 0) { s2 += w[i]; n2++; } }
+    return { loss: s / n, targets: n, windows: ws.length, windowMeans: ws.map((w) => w.reduce((a, x) => a + x, 0) / w.length), skipFirst: { loss: s2 / n2, targets: n2 } };
+  };
+  const valOffsets = evalOffsets(VAL_START, VAL_END, T), testOffsets = evalOffsets(TEST_START, TEST_END, T);
+  const val = summary(await gpuWindowNll(device, ev, params, windows(ids, valOffsets, T), enc));
+  await log(`validation ${val.loss} (${val.targets} targets)`);
+  const test = summary(await gpuWindowNll(device, ev, params, windows(ids, testOffsets, T), enc));
+  await log(`test ${test.loss} (${test.targets} targets)`);
+  const shifted = summary(await gpuWindowNll(device, ev, params, windows(ids, valOffsets, T), encShifted));
+  return {
+    checkpoint: { file: sel.selected.checkpoint.file, sha256: hex }, selected: sel.selected,
+    validation: { offsets: valOffsets, ...val }, test: { offsets: testOffsets, ...test },
+    sabotage: { shiftedTargetsValidation: { loss: shifted.loss, targets: shifted.targets }, skipFirstTargetValidation: val.skipFirst },
+  };
+}
+
 (async () => {
   const adapter = await setup();
   const t0 = performance.now();
@@ -294,6 +339,7 @@ async function train() {
   else if (mode === 'd5') out = await freeRun({ cfg: configs.full, B: 16, steps: 100, total: 4000, warmup: 200, gpuOnlySabotages: ['lr-double', 'mask-last-block', 'ln-bias-lr'] });
   else if (mode === 'd6') out = await freeRun({ cfg: configs.m3b, B: 16, steps: 1000, total: 1000, warmup: 50, gpuOnlySabotages: ['no-bias-correction', 'mask-last-block', 'eps-1e-6'], evalVal: true });
   else if (mode === 'train') out = await train();
+  else if (mode === 'test') out = await testEval();
   else throw new Error(`unknown mode ${mode}`);
   await post(FILES[mode], { ...out, adapter, seconds: (performance.now() - t0) / 1000, done: true });
   await log(`${mode} done`);

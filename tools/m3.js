@@ -330,5 +330,9 @@ function select() {
   console.log('selected', JSON.stringify(best));
 }
 
-const mode = process.argv[2];
-if (mode === 'cpu') cpu(); else if (mode === 'checks') checks(); else if (mode === 'select') select(); else throw new Error('usage: node tools/m3.js cpu|checks|select');
+export { baselines, scoreTable, scoreDirect };
+
+if (process.argv[1] === new URL(import.meta.url).pathname) {
+  const mode = process.argv[2];
+  if (mode === 'cpu') cpu(); else if (mode === 'checks') checks(); else if (mode === 'select') select(); else throw new Error('usage: node tools/m3.js cpu|checks|select');
+}

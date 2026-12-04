@@ -1,0 +1,196 @@
+{
+  "criteriaSha256": "c4299c5b561dcbe580c72c794a95120721e9cdad7aa5e2781eafd8422bbe574a",
+  "amendments": [
+    {
+      "file": "results/m3-amendment-2026-12-02-1.json",
+      "sha256": "aaa3d4a08b6aab2ba6b5645709c3b3b06b2b7ea9511e61278dbb55cf0148dc3c"
+    }
+  ],
+  "selection": {
+    "sha256": "92ab70b30fbc06c61b5caf293af302cdf5d94f1cc5a4f99329df1ce7d24da162",
+    "commit": "bbb8a72bd9851bdc776a31ee5adb35b998197de1",
+    "peak": 0.0005,
+    "step": 3750,
+    "validationLoss": 1.4293652106628676,
+    "checkpoint": {
+      "file": "checkpoints/m3-peak-0.0005.f32",
+      "float32Count": 1025355,
+      "order": "paramSpec order, each tensor row-major",
+      "sha256": "9be793d901ed924284ede6bca5cffe05fed8b2ab5a9bc94fcd54677f6e1d72ea"
+    }
+  },
+  "outcomes": {
+    "D1-test-part": {
+      "outcome": "pass",
+      "violations": [],
+      "testWindows": 56,
+      "selectionSha256": "92ab70b30fbc06c61b5caf293af302cdf5d94f1cc5a4f99329df1ce7d24da162",
+      "selectionCommit": "bbb8a72bd9851bdc776a31ee5adb35b998197de1"
+    },
+    "D2-test-part": {
+      "outcome": "pass",
+      "rowSumError": 3.774758283725532e-15,
+      "disagreement": 0,
+      "test": {
+        "unigram": 3.1374461240965936,
+        "bigram": 2.414151852310105,
+        "bigramK": 0.1,
+        "targets": 7168
+      }
+    },
+    "D7": {
+      "outcome": "pass",
+      "gpuValidation": 1.4293652106628676,
+      "f64Validation": 1.4293652401696917,
+      "relative": 2.0643306039602903e-8,
+      "targets": 7168,
+      "sabotage": {
+        "shiftedTargets": {
+          "relative": 5.067198370829015,
+          "caught": true
+        },
+        "skipFirstTarget": {
+          "targets": 7112,
+          "caught": true
+        }
+      }
+    },
+    "D8": {
+      "outcome": "pass",
+      "measured": [
+        {
+          "p": 1,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 40,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 77,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        },
+        {
+          "p": 127,
+          "differingBeforeP": 0,
+          "rowPChanged": true,
+          "rowPMinus1Changed": false
+        }
+      ],
+      "sabotage": {
+        "everyBlock": [
+          {
+            "p": 1,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 40,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 77,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 127,
+            "differingBeforeP": 375,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          }
+        ],
+        "lastBlockOnly": [
+          {
+            "p": 1,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 40,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 77,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          },
+          {
+            "p": 127,
+            "differingBeforeP": 75,
+            "rowPChanged": true,
+            "rowPMinus1Changed": true
+          }
+        ]
+      }
+    },
+    "D9": {
+      "outcome": "pass",
+      "method": "paired percentile bootstrap over the 56 test windows: 10,000 resamples of window indices with replacement (vendored Rng, seed 1, shared by both baselines); interval = [sorted means at floor(0.025 n), at ceil(0.975 n) - 1]",
+      "modelTest": 1.5595890951616656,
+      "unigramTest": 3.1374461240965936,
+      "bigramTest": 2.414151852310105,
+      "vsUnigram": {
+        "meanDifference": 1.5778570289347849,
+        "lower": 1.5024005146413562,
+        "upper": 1.6542866231122173
+      },
+      "vsBigram": {
+        "meanDifference": 0.8545627571484623,
+        "lower": 0.8000242261084732,
+        "upper": 0.9060379277286278
+      },
+      "sabotage": {
+        "swapped": {
+          "meanDifference": -0.8545627571484623,
+          "lower": -0.9060379277286278,
+          "upper": -0.8000242261084732,
+          "reportsFail": true
+        },
+        "bigramJustBelowModel": {
+          "meanDifference": -0.0009999999999998899,
+          "lower": -0.0009999999999998899,
+          "upper": -0.0009999999999998899,
+          "reportsFail": true
+        }
+      }
+    }
+  },
+  "reported": {
+    "lossesOfSelectedCheckpoint": {
+      "trainWindows": 1.212736264413662,
+      "validation": 1.4293652106628676,
+      "test": 1.5595890951616656,
+      "testFloat64": 1.5595891293199673
+    },
+    "gaps": {
+      "validationMinusTrain": 0.2166289462492057,
+      "testMinusValidation": 0.13022388449879796
+    },
+    "baselines": {
+      "validation": {
+        "unigram": 3.199568354446776,
+        "bigram": 2.410631233759953
+      },
+      "test": {
+        "unigram": 3.1374461240965936,
+        "bigram": 2.414151852310105
+      },
+      "bigramK": 0.1
+    }
+  }
+}

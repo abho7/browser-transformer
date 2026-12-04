@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { duplicateKeys } from '../tools/json-dupkeys.js';
-import { m3ReadmeBlock } from '../tools/readme-m3.js';
+import { m3ReadmeBlock, m3TestBlock, m3Limitations } from '../tools/readme-m3.js';
 
 const CRITERIA = 'c4299c5b561dcbe580c72c794a95120721e9cdad7aa5e2781eafd8422bbe574a';
 const AMENDMENT_1 = 'aaa3d4a08b6aab2ba6b5645709c3b3b06b2b7ea9511e61278dbb55cf0148dc3c';
@@ -39,7 +39,7 @@ test('D4 is recorded as failed under the original criteria, the failed run is ke
   for (const k of ['D1', 'D2', 'D3', 'D4-amendment-1', 'D5', 'D6']) assert.ok(o[k].outcome.startsWith('pass'), k);
 });
 
-test('the selection is the lowest validation loss over all runs and steps, ties to the earlier step, with the test slice untouched', () => {
+test('the selection is the lowest validation loss over all runs and steps, ties to the earlier step, made before the test slice was evaluated', () => {
   const tr = json('results/m3-train.json');
   const s = json('results/m3-selection.json');
   assert.equal(tr.runs.length, 3);
@@ -63,6 +63,26 @@ test('the committed checkpoint is the selected one', () => {
   assert.equal(sha(bytes), c.sha256);
 });
 
-test('the README\'s M3 figures are exactly the ones generated from results/m3-selection.json', () => {
-  assert.ok(read('README.md').toString('utf8').includes(m3ReadmeBlock()));
+const SELECTION_COMMIT = 'bbb8a72bd9851bdc776a31ee5adb35b998197de1';
+
+test('the test evaluation was written against the locked criteria, the amendment and the committed selection', () => {
+  const t = json('results/m3-test.json');
+  assert.equal(t.criteriaSha256, CRITERIA);
+  assert.deepEqual(t.amendments.map((a) => a.sha256), [AMENDMENT_1]);
+  assert.equal(t.selection.commit, SELECTION_COMMIT);
+  assert.equal(t.selection.sha256, sha(read('results/m3-selection.json')));
+  assert.equal(t.outcomes['D1-test-part'].selectionCommit, SELECTION_COMMIT);
+  assert.deepEqual(duplicateKeys(read('results/m3-test.json').toString('utf8')), []);
+  const g = json('results/m3-test-gpu.json');
+  assert.equal(g.done, true);
+  assert.equal(g.checkpoint.sha256, json('results/m3-selection.json').selected.checkpoint.sha256);
+  assert.equal(t.reported.lossesOfSelectedCheckpoint.test, g.test.loss);
+});
+
+test('the README\'s M3 figures are exactly the ones generated from the results files', () => {
+  const readme = read('README.md').toString('utf8');
+  assert.ok(readme.includes(m3TestBlock()), 'test block');
+  assert.ok(readme.includes(m3ReadmeBlock()), 'validation table');
+  assert.ok(readme.includes(m3Limitations()), 'limitations');
+  assert.ok(readme.indexOf(m3TestBlock()) < readme.indexOf(m3ReadmeBlock()), 'the test loss leads');
 });

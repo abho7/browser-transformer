@@ -3,7 +3,7 @@
 // for the file names it was started with. Node built-ins only.
 
 import { createServer } from 'node:http';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rename } from 'node:fs/promises';
 import { EventEmitter } from 'node:events';
 import { join, normalize, extname } from 'node:path';
 
@@ -38,7 +38,9 @@ export function serve({ allowedUploads, allowedCheckpoints = [] }) {
         const m = /^\/results\/([\w.-]+)$/.exec(url.pathname);
         if (!m || !allowedUploads.includes(m[1])) { res.writeHead(403).end('upload not allowed'); return; }
         JSON.parse(body);
-        await writeFile(join(ROOT, 'results', m[1]), body);
+        // Atomic: a reader sees the old file or the new one, never a partial write.
+        await writeFile(join(ROOT, 'results', `${m[1]}.tmp`), body);
+        await rename(join(ROOT, 'results', `${m[1]}.tmp`), join(ROOT, 'results', m[1]));
         events.emit('upload', m[1], body);
         res.end('ok');
         return;
