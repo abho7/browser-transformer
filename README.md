@@ -221,7 +221,12 @@ caffeinate -i -m node tools/m4.js --profile <empty dir>   # M4: the app's checks
 - **Gradients are checked against finite differences only at a tiny size.** At the full size
   they rest on the same model code and on the bitwise match with milestone 3b's model at its
   size; a full-size finite-difference check would be too slow on the float64 interpreter.
-- **Causality has so far been checked only at initialisation**, not on a trained model.
+- **Causality is checked by example, not proved.** Changing one future character left every earlier
+  output unchanged, bit for bit, at initialisation (M1's C3) and on the selected trained model (M3's D8),
+  at positions 1, 40, 77 and 127 of one training window, on the float64 interpreter. In the app (M4's E4),
+  on the GPU, the filler after a prompt did not change the row the next character is read from, at context
+  lengths 6, 40, 100 and 127 with 4 fillers. Not covered: other positions, windows and
+  prompts, and the full future-character test on the GPU.
 - **Memory is bytes requested, not bytes resident.** WebGPU does not report what the driver
   actually uses; the M2 memory figures count the sizes passed to `createBuffer`.
 - **The memory check counts through the runner's own counter.** It shows that the runner

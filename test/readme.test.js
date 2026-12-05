@@ -1,12 +1,13 @@
 // The README's opening: the summary is the very first text under the title and
 // is exactly the text generated from the results files, the pipeline diagram is
-// the approved one, and the verification table is generated too. The M3 and M4
+// the approved one, and the verification table and the causality limitation
+// are generated too. The M3 and M4
 // sections are checked by test/m3.test.js and test/m4.test.js.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { summaryBlock, verificationBlock } from '../tools/readme-summary.js';
+import { summaryBlock, verificationBlock, causalityLimitation } from '../tools/readme-summary.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const readme = () => readFileSync(`${ROOT}README.md`, 'utf8');
@@ -46,4 +47,10 @@ test('the verification section is the generated one, before the detailed results
   assert.ok(r.includes(`## What I verified and how\n\n${verificationBlock()}\n`));
   assert.ok(r.indexOf('## What I verified and how') < r.indexOf('## Results in detail'));
   assert.ok(r.indexOf(DIAGRAM) < r.indexOf('## What I verified and how'));
+});
+
+test('the causality limitation is the generated one, and the old wording is gone', () => {
+  const r = readme();
+  assert.ok(r.includes(`${causalityLimitation()}\n`));
+  assert.ok(!r.includes('Causality has so far been checked only at initialisation'));
 });

@@ -93,4 +93,23 @@ export function verificationBlock() {
   ].join('\n');
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) console.log(`${summaryBlock()}\n\n${verificationBlock()}`);
+/** The causality limitation: what M1's C3, M3's D8 and M4's E4 checked, and what they leave out. */
+export function causalityLimitation() {
+  const list = (xs) => `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`;
+  const c3 = readJson('results/m1.json').criteria.find((c) => c.id === 'C3-full-causality');
+  const d8 = readJson('results/m3-test.json').outcomes.D8;
+  const e4 = readJson('results/m4.json').outcomes.E4;
+  const c3p = c3.measured.map((m) => m.p), d8p = d8.measured.map((m) => m.p);
+  if (!c3.pass || !passed(d8.outcome) || !passed(e4.outcome)) throw new Error('a causality check did not pass');
+  if (c3p.join() !== d8p.join()) throw new Error('C3 and D8 positions differ');
+  return [
+    '- **Causality is checked by example, not proved.** Changing one future character left every earlier',
+    `  output unchanged, bit for bit, at initialisation (M1's C3) and on the selected trained model (M3's D8),`,
+    `  at positions ${list(c3p)} of one training window, on the float64 interpreter. In the app (M4's E4),`,
+    `  on the GPU, the filler after a prompt did not change the row the next character is read from, at context`,
+    `  lengths ${list(e4.contextLengths)} with ${e4.fillers.length} fillers. Not covered: other positions, windows and`,
+    '  prompts, and the full future-character test on the GPU.',
+  ].join('\n');
+}
+
+if (process.argv[1] === new URL(import.meta.url).pathname) console.log(`${summaryBlock()}\n\n${verificationBlock()}\n\n${causalityLimitation()}`);
