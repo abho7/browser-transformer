@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Transformer</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1d1d1f; --bg: #fafafa; --muted: #5f6368; --warn-bg: #fff4e5; --warn-fg: #7a4100; --link: #0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #e8eaed; --bg: #1b1c1e; --muted: #a0a4a8; --warn-bg: #3a2a12; --warn-fg: #ffd59a; --link: #8ab4f8; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1rem; }
+  p { margin: 0.75rem 0; }
+  .muted { color: var(--muted); }
+  a { color: var(--link); }
+  #banner { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 0.75rem 1rem; }
+</style>
+<main>
+  <h1>Character transformer, trained in the browser</h1>
+  <p class="muted">About a million parameters, trained on WebGPU with tensor-compiler-webgpu. No ML library.</p>
+  <p id="checking">Checking for WebGPU…</p>
+  <div id="banner" hidden>
+    <p id="reason"></p>
+    <p>Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.</p>
+  </div>
+  <p id="go"></p>
+  <p class="muted">Training requests at least 470 MB of GPU buffers at batch 16. On a weaker GPU, use Load and Generate instead of Train.</p>
+  <noscript><p>This page needs JavaScript and WebGPU.</p></noscript>
+</main>
+<script>
+  // The WebGPU gate: link to the app only if a GPU device can be created; otherwise say why not.
+  (async () => {
+    const fail = (why) => {
+      document.getElementById('reason').textContent = why;
+      document.getElementById('banner').hidden = false;
+      document.getElementById('checking').hidden = true;
+    };
+    if (!('gpu' in navigator) || !navigator.gpu) return fail('This browser does not provide WebGPU (navigator.gpu is missing).');
+    let adapter = null;
+    try { adapter = await navigator.gpu.requestAdapter(); } catch (e) { adapter = null; }
+    if (!adapter) return fail('WebGPU is present, but no GPU adapter is available.');
+    try {
+      const device = await adapter.requestDevice();
+      device.destroy();
+    } catch (e) {
+      return fail(`A GPU adapter was found, but the device request failed: ${e && e.message ? e.message : e}`);
+    }
+    const a = document.createElement('a');
+    a.href = 'web/app.html';
+    a.textContent = 'Open the app';
+    document.getElementById('go').append(a);
+    document.getElementById('checking').hidden = true;
+  })();
+</script>
+</html>

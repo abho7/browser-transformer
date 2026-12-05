@@ -112,4 +112,24 @@ export function causalityLimitation() {
   ].join('\n');
 }
 
+/** GPU memory the training step needs at least: M2's planned buffer peak for the forward and backward pass at batch 16. */
+export function trainingMegabytes() {
+  const c5 = readJson('results/m2.json').criteria.find((c) => c.id === 'C5-peak-memory');
+  return Math.round(c5.graphs.full16.plannedBytes / 1e6);
+}
+
+/** The live-demo paragraph: link, browser note and the memory note. */
+export function liveDemoBlock() {
+  return [
+    '**Live demo: <https://abho7.github.io/browser-transformer/>.** It needs WebGPU and has been checked only in',
+    'Chrome on one Apple GPU. If the page says WebGPU is unavailable, use a recent desktop Chrome or Edge and',
+    'check `chrome://gpu`. On other GPUs, training losses may differ in the last digits, and greedy text may differ',
+    'where the top two characters are close in probability; the figures in this README come from the one machine',
+    `they were measured on. Training requests at least ${trainingMegabytes()} MB of GPU buffers at batch 16 (the forward and`,
+    'backward pass alone, measured in M2); on a weaker GPU, use Load and Generate instead of Train. Before',
+    'publishing, the files were checked locally as Pages serves them (`results/pages.json`). Text the app',
+    'generated is under [Samples](#samples).',
+  ].join('\n');
+}
+
 if (process.argv[1] === new URL(import.meta.url).pathname) console.log(`${summaryBlock()}\n\n${verificationBlock()}\n\n${causalityLimitation()}`);

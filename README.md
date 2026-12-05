@@ -10,8 +10,14 @@ nats per character, against 2.414 for a simple baseline that only looks at the p
 
 Every figure in this README is read from a file the code writes in `results/`.
 
-**Try it.** Nothing is hosted yet. The app is `web/app.html`; it runs locally in Chrome with
-WebGPU, served by any local static file server. Text it generated is under [Samples](#samples).
+**Live demo: <https://abho7.github.io/browser-transformer/>.** It needs WebGPU and has been checked only in
+Chrome on one Apple GPU. If the page says WebGPU is unavailable, use a recent desktop Chrome or Edge and
+check `chrome://gpu`. On other GPUs, training losses may differ in the last digits, and greedy text may differ
+where the top two characters are close in probability; the figures in this README come from the one machine
+they were measured on. Training requests at least 470 MB of GPU buffers at batch 16 (the forward and
+backward pass alone, measured in M2); on a weaker GPU, use Load and Generate instead of Train. Before
+publishing, the files were checked locally as Pages serves them (`results/pages.json`). Text the app
+generated is under [Samples](#samples).
 
 ## How it works
 
@@ -187,6 +193,7 @@ node tools/m3.js checks  # apply M3's locked thresholds (and amendment 1)
 node tools/m3.js select  # the validation-only selection, results/m3-selection.json
 node tools/m3-test.js --profile <empty dir>   # the one test evaluation (refuses to run twice)
 caffeinate -i -m node tools/m4.js --profile <empty dir>   # M4: the app's checks and screenshots (refuses to run twice)
+node tools/pages-check.js --profile <empty dir>   # the GitHub Pages checks, run locally (refuses to run twice)
 ```
 
 ## Limitations
@@ -268,3 +275,8 @@ caffeinate -i -m node tools/m4.js --profile <empty dir>   # M4: the app's checks
   the generation code, not the model definition itself (M1 checked that).
 - **E1's learning-rate sabotage first differs at step 1, not step 0.** Step 0's loss is computed
   before any update, so no learning-rate error can change it.
+
+## Licence
+
+MIT (`LICENSE`). The vendored compiler in `vendor/tensor-compiler-webgpu/` keeps its own MIT licence
+(`vendor/tensor-compiler-webgpu/LICENSE`). The text of *Alice's Adventures in Wonderland* is in the public domain.

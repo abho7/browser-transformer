@@ -1,0 +1,54 @@
+{
+  "milestone": "Pages: the static deployment of the app on GitHub Pages",
+  "status": "LOCKED 2026-12-05 before any deployment code was written or run; SHA-256 of this file is recorded in tools/pages-check.js and test/pages.test.js",
+  "rules": [
+    "Written before any of the deployment code is written or run. After locking, this file is never edited; a check that fails is reported as a fail, and any change goes in a dated, hash-locked amendment written before the re-run it affects.",
+    "web/app.js and web/app.html are not changed. The WebGPU gate lives in a new root index.html.",
+    "The checks run locally (tools/pages-check.js), never against the live site, and never use the test slice.",
+    "Every check has a deliberately broken version that must make it fail."
+  ],
+  "server": "tools/pages-check.js serves, read-only, only the files git tracks at HEAD (git ls-files), under the path prefix /browser-transformer/, on 127.0.0.1, as GitHub Pages serves a project site. It does not use tools/serve.js and accepts no uploads. A file that is not tracked is a 404.",
+  "browser": "Headless Chrome (the same install as M2-M4) with a fresh empty profile, driven through the Chrome DevTools Protocol.",
+  "criteria": [
+    {
+      "id": "P1-load-and-generate-under-prefix",
+      "what": "Opened under /browser-transformer/web/app.html, the app loads the committed checkpoint and reproduces the README's greedy-short sample.",
+      "how": "Open /browser-transformer/web/app.html. Click Load; wait for the status 'Committed checkpoint loaded; its SHA-256 matched.'. With the page's defaults (prompt 'Alice ', greedy, 200 characters, committed checkpoint), click Generate and wait for it to finish. Compare the generated text (the output after the prompt) with results/m4.json samples.greedy-short.text, which the README shows in a code block.",
+      "threshold": { "load_status_exact": "Committed checkpoint loaded; its SHA-256 matched.", "generated_equals_readme_sample": true, "readme_contains_sample_in_code_block": true },
+      "sabotage": "wrong prefix: the server serves web/ under /browser-transformer/web/ but every other file only at the root (/src/..., /results/..., ...). The page's relative fetches and imports then miss, and P1 must fail."
+    },
+    {
+      "id": "P2-no-other-origin",
+      "what": "Neither index.html nor the app requests anything from another origin.",
+      "how": "During P1's run and during P3's control case (WebGPU available), record every request the browser makes (Network.requestWillBeSent) and compare each URL's origin with the page's origin.",
+      "threshold": { "requests_to_other_origins": 0, "requests_recorded_at_least": 1 },
+      "sabotage": "after P1 finishes, a stylesheet link to a second local server on a different port is added to the page; that request must be recorded as another origin."
+    },
+    {
+      "id": "P3-webgpu-gate",
+      "what": "index.html shows a banner with a separate message for each WebGPU failure, and no link to the app, when WebGPU is unavailable; with WebGPU available it links to web/app.html.",
+      "how": "Open /browser-transformer/ (index.html) four times, with a script injected before the page's own (Page.addScriptToEvaluateOnNewDocument): (a) navigator.gpu removed; (b) navigator.gpu.requestAdapter resolving to null; (c) the adapter's requestDevice rejecting; (d) control, nothing injected. After the gate finishes, read the page: whether the banner is visible, its text, and every <a> element's href.",
+      "threshold": {
+        "a_b_c": "banner visible; its text contains that case's own message (each of the three different) and the words 'desktop Chrome or Edge'; no <a> element whose href resolves to web/app.html",
+        "d": "banner hidden; an <a> element whose href resolves to /browser-transformer/web/app.html"
+      },
+      "sabotage": "gate code removed: index.html served with its <script> element deleted. Case (a) must then fail the threshold."
+    },
+    {
+      "id": "P4-app-unchanged",
+      "what": "web/app.js and web/app.html are exactly the files E1-E7 checked.",
+      "how": "SHA-256 of each file as served by the P1 server, against git show b4a860b:web/app.js and b4a860b:web/app.html.",
+      "threshold": { "both_equal": true },
+      "sabotage": "the same comparison on a copy of web/app.js with one byte changed must report a difference."
+    }
+  ],
+  "reported_without_threshold": [
+    "the number of requests recorded, per page",
+    "the time P1's generation took"
+  ],
+  "can_be_fooled": [
+    "These are local checks of the files that would be published, not of the live site. GitHub Pages may differ (content types, caching, compression); the live site is checked by hand in a normal Chrome window, as the README says.",
+    "P3 simulates the three failures by script injection in a browser that has WebGPU; it does not show how a browser without WebGPU behaves.",
+    "P1 checks one prompt with greedy decoding on one GPU; sampling and training are not re-checked here (E1-E3 did that on the same, unchanged app files)."
+  ]
+}

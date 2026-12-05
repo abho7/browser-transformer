@@ -1,0 +1,212 @@
+{
+  "criteriaSha256": "ba6b21b5b15f1c9ce2f05b502a198b99011da2c0dd5edb2e32050a66f2002967",
+  "started": "2026-12-05T21:44:16.417Z",
+  "servedFiles": {
+    ".gitattributes": "c32742aff7e83e938a56d4c2418074d91d3628d4",
+    ".gitignore": "e0c6e12360629fdc2065d2e2bf1021b74e1c3ff6",
+    ".nojekyll": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "LICENSE": "3c7594b86f9591ee27e2d3cd08d0e56abc12e986",
+    "README.md": "6c064952328d69bfd208576c9e09701cc7ff5adc",
+    "checkpoints/m3-peak-0.0005.f32": "9f956a85cfb682b04ca69347f5dd8b7600b5f910",
+    "index.html": "7ac4f3f0d63d852b34365e5049968a5e6aa89ce1",
+    "package.json": "32a20b1ae12ac898983e8c7ab06908351ea1d068",
+    "results/data.json": "52dc5f51cca28c98bafe0fa131c34b1e50620354",
+    "results/m1-criteria.json": "135c2d672f6eaf3b26391ea82324438c6fbd97c0",
+    "results/m1.json": "b99729130c9bac97e0277d69771e89a1c841fe21",
+    "results/m2-adapter.json": "436d0389ca14131192435f4f3a20075e626e2c49",
+    "results/m2-cpu.json": "100206bfdf61d39cfdc6af6f2f2f1cff3f2f8eae",
+    "results/m2-criteria.json": "0e1278de941e2d7bac67e4de70504f47909a0285",
+    "results/m2-gpu.json": "a9796a64d5556f4c22472851c8e1f3ea9b81f884",
+    "results/m2.json": "d7af12667b0b5a59758e0aae202dc51702507ebd",
+    "results/m3-amendment-2026-12-02-1.json": "a2c77a05f6317c2f239e3acf88516858ee8c42e1",
+    "results/m3-checks.json": "f4291c58cb5a3726985e8842ebbc2154ce7dc02b",
+    "results/m3-cpu.json": "47914d98f0e7296499c7b18ce3420a5289989c64",
+    "results/m3-criteria.json": "3cde330aa6a1744e457e7d32ed4a384df8d81c9a",
+    "results/m3-d4-amendment-1.json": "77f4de0ee6d4fb01e46724ebb84508c9b46520d6",
+    "results/m3-d4.json": "71acfcd1c52391c8686f619243dd1bfebba531fd",
+    "results/m3-d5.json": "91ffc54f55b181b419d3e377e19161f65270e72e",
+    "results/m3-d6.json": "1b420f434ec903e258f2b0a33bfc3d9d35a28011",
+    "results/m3-run-notes.json": "9ca6d7cabe38f425bb753e2cc2af099f7bcd4da3",
+    "results/m3-selection.json": "dc86fcf311d5ece9ec40ee0348c9d5931541add5",
+    "results/m3-test-gpu.json": "769ba942265d541f018dd05b0c2c36b01c0eb750",
+    "results/m3-test.json": "5c8b2f7056cafcd170cbf54e2543b5f7b21dd88d",
+    "results/m3-train.json": "0348fe74904c086052599c1a16abd4456c0fe0fe",
+    "results/m4-app.json": "0a7b82471aaedec23609b685d2a7fa9d5f203093",
+    "results/m4-criteria.json": "b472abfb69c1ea7800df64cf7a3bb974dd48fdf3",
+    "results/m4.json": "45e9da2dd2de3312ae21573a4e0319f35d3ed0a9",
+    "results/pages-criteria.json": "5a577d05085b52d43b1488eccc8bc3276c2bff84",
+    "src/data.js": "cf345c9925981c6a0d9ef4f267784683f8c5c4e1",
+    "src/eval64.js": "6846e6a150dc1585c61041412bb922100b694b07",
+    "src/generate.js": "c7716aa52a4cbff398216e7bcf6e2ae1f1ad513b",
+    "src/gpu-run.js": "51c808b797d619fc62acea49b916afc3b3bc28e8",
+    "src/gpu-train.js": "a7e9f1717904dfc7117a2994c2ccb2c0ac485fa8",
+    "src/model.js": "06102cdc913b8b8fecd1fe707007834af7ba23d4",
+    "src/node-local.js": "fa0a441d016523df99ea306ccea4b3b0091f13fe",
+    "src/plan.js": "b2b39d3a062c7599cc9fe80aa3cb96250e872a4a",
+    "src/plot.js": "fefe3f37c01c65db995572bc1dd61beb0e5a2c7b",
+    "src/reference-adam.js": "4d8a30799b8476ff02f53e518543fe604fe667f6",
+    "src/step.js": "f076d4bc13b033c1ab79de69b219909d723b6466",
+    "src/train-step.js": "18b31afcb83c77cfbdd945e70735aef70f46f37b",
+    "src/verify-plan.js": "6ffc6ea92d5a28d56ec8d47998394cc1ca5d9594",
+    "test/m1.test.js": "6a1f797aff8f1965a21bce18e8496211afdf94e6",
+    "test/m2.test.js": "ff02ec9d502f69747b5e16297b6bdeb6f37bd121",
+    "test/m3.test.js": "916c08ee78da024069c5bfe992ddc157ef47701e",
+    "test/m4.test.js": "2ff244fc3f7ab216732980dd83ca7fd25b275c3e",
+    "test/readme.test.js": "540cf24da44547269427d8d50d2130f655c75c29",
+    "test/vendor.test.js": "d364a6d9a2a2227fa75fd8cb618a3034df731836",
+    "tools/json-dupkeys.js": "2204587b8f7b6e2958f52da1e552d0ef32fc73f9",
+    "tools/m1.js": "06486d2efddeffeeeaac36bf1c583d37ec9c1a82",
+    "tools/m2-gpu.js": "af6750a24a2f19c681eea0362f0b829976dc4806",
+    "tools/m2.js": "0c318178d7bee9e2eaeeb6846cb8b87157cf146c",
+    "tools/m3-gpu.js": "e490cf5830562e795028594d60f653239e36af67",
+    "tools/m3-test.js": "8b1d6f4231e1105fd59529875483cdb90acb30ce",
+    "tools/m3.js": "6bb71356d466db2d88ac3f14df7e91a7b764fc2c",
+    "tools/m4.js": "25b3b1a0155808ce3a7e5454a7091c4b4ca55cae",
+    "tools/pages-check.js": "338273b1754106076f02c9801c26a182dc840f00",
+    "tools/readme-m3.js": "7edd7695c26fff08ca9eed83f0ff3b6648cbb4e4",
+    "tools/readme-m4.js": "961b2ebfb93bd2e28176e17b68c67ff6cdcfdb89",
+    "tools/readme-summary.js": "3f403e4a7177c4ada6969df468afc295259bba18",
+    "tools/serve.js": "323c7ba75cc63e3e999ee8f57775b00b853afe02",
+    "tools/vendor.js": "48f32f6cf40cf6722020494929f8c9da256ed8ee",
+    "vendor/MANIFEST.json": "9596cdd51581067ff872fd5e702f8e2f217f94f8",
+    "vendor/tensor-compiler-webgpu/LICENSE": "3c7594b86f9591ee27e2d3cd08d0e56abc12e986",
+    "vendor/tensor-compiler-webgpu/data/alice/alice.txt": "0e046933ffc790177f60b4889ed9138dd889867a",
+    "vendor/tensor-compiler-webgpu/golden/wgsl-m3.json": "337ae3de4d3844fb657c0fdf2d4e15c163f8c6b6",
+    "vendor/tensor-compiler-webgpu/golden/wgsl.json": "a092f5029ac01819ddd0dd2730535927e2a61c80",
+    "vendor/tensor-compiler-webgpu/src/autodiff.js": "2749fb6c8a9806c71585f836330f8891fd5697e2",
+    "vendor/tensor-compiler-webgpu/src/gpu/bounds.js": "0bd88f98a69ad112489bbf961f4139306798a6f0",
+    "vendor/tensor-compiler-webgpu/src/gpu/codegen.js": "d1b45e200b7f49966df55c69a2d1a638f4291bea",
+    "vendor/tensor-compiler-webgpu/src/gpu/emulate.js": "793c300d786d8f092add8186b8c8b1d1f761c6a6",
+    "vendor/tensor-compiler-webgpu/src/gpu/lower.js": "a4fe141b5a5b1cbc26a97ed761408036263cba1a",
+    "vendor/tensor-compiler-webgpu/src/gpu/runtime.js": "9e0ce0d2790d83b4a6fe8e6567dd5cfcfab015e0",
+    "vendor/tensor-compiler-webgpu/src/interp.js": "4058a07ebae74f70cca7bcd79ae9b40780a22761",
+    "vendor/tensor-compiler-webgpu/src/ir/graph.js": "55041d20fd0c9c1b595e9a9696e2f41c16db76b5",
+    "vendor/tensor-compiler-webgpu/src/ir/shapes.js": "d0570d97a889807f6bf05a521cb48bf2ab297500",
+    "vendor/tensor-compiler-webgpu/src/m3b/model.js": "5b2a940b7e07f209b5f01dec4343d8576e90ad12",
+    "vendor/tensor-compiler-webgpu/src/testing/gradcheck.js": "17f6f8f24bf3798d1d0342e0e09e33cdec352cc4",
+    "vendor/tensor-compiler-webgpu/src/testing/random-graph.js": "6332422881cc36d40f9cb26070eb04552ec71ba5",
+    "vendor/tensor-compiler-webgpu/src/testing/rng.js": "96f2d6e791b969c7350f3b7285a3aef0afaef6e1",
+    "vendor/tensor-compiler-webgpu/test/autodiff.test.js": "d0ecd3aec00ba9c926883d25308e31a95513c0e0",
+    "vendor/tensor-compiler-webgpu/test/gpu-bounds.test.js": "b1d716dfa1e79d8e09fa8426aa91b556d88438b5",
+    "vendor/tensor-compiler-webgpu/test/gpu-codegen.test.js": "770ffd22f7c733af58c4dc29644ff5eb7cc5c097",
+    "vendor/tensor-compiler-webgpu/test/interp.test.js": "680dbcf9b57c44fb1b24228749ecefe2c8f041db",
+    "vendor/tensor-compiler-webgpu/test/ir.test.js": "e01cd306adb299ab93e99d995fd4398162e59c89",
+    "web/app.css": "7c37a06917563267c831da9ab9bd8ed066a87355",
+    "web/app.html": "511c84db692f4ff7afb16dfab6614eff82f6a984",
+    "web/app.js": "e21f85f7421fda310086f211e6d2ec7b94571075",
+    "web/m2.html": "96b5e38b4098f6095b5240eee56e7a9a34e0d1ca",
+    "web/m2.js": "d38b7bb8a8ace55d44a06709d759b72fb1f3f871",
+    "web/m3.html": "0e4b8f584b7c2d364426fc3223cde5c1888e4148",
+    "web/m3.js": "574cdbe939b551549f3360fd404d796ec04cb909"
+  },
+  "outcomes": {
+    "P1": {
+      "outcome": "pass",
+      "loadStatus": "Committed checkpoint loaded; its SHA-256 matched.",
+      "generatedEqualsReadmeSample": true,
+      "readmeContainsSample": true,
+      "generated": "was the same of the thought the three was a large\nthe time when she had never the same and said the other was the same\nthe words and the same to the sea, and the same to the sea, and the same\nto the s",
+      "error": null,
+      "sabotage": {
+        "wrongPrefix": {
+          "loadStatus": null,
+          "generatedEqualsReadmeSample": false,
+          "error": "app did not initialise; status: Not started.",
+          "failed": true
+        }
+      },
+      "sabotageCaught": true
+    },
+    "P3": {
+      "outcome": "pass",
+      "cases": {
+        "a": {
+          "bannerVisible": true,
+          "reason": "This browser does not provide WebGPU (navigator.gpu is missing).",
+          "bannerText": "\n    This browser does not provide WebGPU (navigator.gpu is missing).\n    Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.\n  ",
+          "hrefs": [],
+          "checkingHidden": true,
+          "requests": 1
+        },
+        "b": {
+          "bannerVisible": true,
+          "reason": "WebGPU is present, but no GPU adapter is available.",
+          "bannerText": "\n    WebGPU is present, but no GPU adapter is available.\n    Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.\n  ",
+          "hrefs": [],
+          "checkingHidden": true,
+          "requests": 1
+        },
+        "c": {
+          "bannerVisible": true,
+          "reason": "A GPU adapter was found, but the device request failed: injected device failure",
+          "bannerText": "\n    A GPU adapter was found, but the device request failed: injected device failure\n    Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.\n  ",
+          "hrefs": [],
+          "checkingHidden": true,
+          "requests": 1
+        },
+        "d": {
+          "bannerVisible": false,
+          "reason": "",
+          "bannerText": "\n    \n    Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.\n  ",
+          "hrefs": [
+            "http://127.0.0.1:53336/browser-transformer/web/app.html"
+          ],
+          "checkingHidden": true,
+          "requests": 1
+        }
+      },
+      "sabotage": {
+        "gateRemoved": {
+          "bannerVisible": false,
+          "reason": "",
+          "bannerText": "\n    \n    Use a recent desktop Chrome or Edge, and check chrome://gpu if WebGPU is still unavailable.\n  ",
+          "hrefs": [],
+          "checkingHidden": false,
+          "requests": 2
+        }
+      },
+      "sabotageCaught": true
+    },
+    "P2": {
+      "outcome": "pass",
+      "requests": {
+        "app": 23,
+        "index": 1
+      },
+      "nonHttpRequests": [],
+      "otherOriginRequests": [],
+      "sabotage": {
+        "otherOriginRequests": [
+          "http://127.0.0.1:53339/web/app.css?sabotage"
+        ]
+      },
+      "sabotageCaught": true
+    },
+    "P4": {
+      "outcome": "pass",
+      "commit": "b4a860b",
+      "files": {
+        "web/app.js": {
+          "served": "0911bfb09f993683a24a8654b10ecd3c08fe871c52f63a84d564d43d62907a4e",
+          "atCommit": "0911bfb09f993683a24a8654b10ecd3c08fe871c52f63a84d564d43d62907a4e"
+        },
+        "web/app.html": {
+          "served": "6c0f8b2bbb46c5049bf667a9ecdc6d1153c08dba80dd42e99aab8aa899d342d2",
+          "atCommit": "6c0f8b2bbb46c5049bf667a9ecdc6d1153c08dba80dd42e99aab8aa899d342d2"
+        }
+      },
+      "sabotage": {
+        "oneByteChangedDiffers": true
+      },
+      "sabotageCaught": true
+    }
+  },
+  "reported": {
+    "p1GenerationSeconds": 1.638,
+    "requestsPerPage": {
+      "app": 23,
+      "index": 1
+    }
+  },
+  "finished": "2026-12-05T21:45:12.556Z"
+}
